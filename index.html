@@ -1,0 +1,1792 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121110">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VINYL SELECTOR">
+<meta name="application-name" content="VINYL SELECTOR">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20fill%3D%22%23121110%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2276%22%20fill%3D%22%230a0a09%22%20stroke%3D%22%233d3833%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2264%22%20fill%3D%22none%22%20stroke%3D%22%232e2a26%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2254%22%20fill%3D%22none%22%20stroke%3D%22%232e2a26%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%232e2a26%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2227%22%20fill%3D%22%23a6ff00%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%226%22%20fill%3D%22%23121110%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20fill%3D%22%23121110%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2276%22%20fill%3D%22%230a0a09%22%20stroke%3D%22%233d3833%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2264%22%20fill%3D%22none%22%20stroke%3D%22%232e2a26%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2254%22%20fill%3D%22none%22%20stroke%3D%22%232e2a26%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%232e2a26%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2227%22%20fill%3D%22%23a6ff00%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%226%22%20fill%3D%22%23121110%22%2F%3E%3C%2Fsvg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<title>VINYL SELECTOR</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#121110; --panel:#1d1b19; --panel2:#262320; --line:#3d3833;
+    --text:#f7f2e9; --muted:#cfc6b8; --amber:#ffb627; --amber-dark:#3a2a05;
+    --red:#ff7a66; --teal:#5fd4c4; --focus:#ffd166;
+    --coral:#ff9e6e; --lilac:#c9a7ff; --green:#57c785; --grey:#a89d8d;
+    --lime:#a6ff00; --lime-ink:#0d1500; --orange:#ff9e2c; --bluegrey:#2fb9ff; --era-ink:#03222f;
+  }
+  html{font-size:19px}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.45;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  main{max-width:1120px;margin:0 auto;padding:20px 16px 64px}
+  h1{font-size:2rem;line-height:1.1;margin:4px 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:1rem;margin:0 0 20px}
+  .sub strong{color:var(--text)}
+  h2.sec{font-size:1.25rem;margin:22px 0 4px}
+  .sechint{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:22px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat .n{font-size:1.65rem;font-weight:800;line-height:1.08;color:var(--amber)}
+  .stat .d{color:var(--muted);font-size:.86rem;margin-top:5px;line-height:1.35}
+  @media(min-width:760px){.stats{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1060px){.stats{grid-template-columns:repeat(6,1fr)}.stat .n{font-size:1.45rem}}
+  /* search */
+  .searchwrap{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 12px}
+  label.flabel{display:block;font-weight:700;font-size:.95rem;margin:0 0 7px}
+  #search{width:100%;min-height:64px;font-size:1.2rem;padding:14px 16px;border-radius:14px;
+    border:2px solid var(--line);background:var(--panel);color:var(--text)}
+  #search::placeholder,#fArtist::placeholder{color:#9d9486}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  /* pressing chips */
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+  .chip{min-height:58px;padding:10px 16px;font-size:1.02rem;font-weight:800;border-radius:999px;cursor:pointer;
+    border:2px solid var(--line);background:var(--panel);color:var(--text);font-family:inherit}
+  .chip .cnt{font-weight:650;opacity:.85}
+  .chip[data-press-type="first"]{border-color:var(--lime);color:var(--lime)}
+  .chip[data-press-type="early"]{border-color:var(--orange);color:var(--orange)}
+  .chip[data-press-type="era"]{border-color:var(--bluegrey);color:#7fdcff}
+  .chip[data-press-type="modern"]{border-color:var(--teal);color:var(--teal)}
+  .chip[data-press-type="unclassified"]{border-color:#6f675c;border-style:dashed;color:var(--grey)}
+  .chip[aria-pressed="true"]{background:var(--text);color:#171410;border-color:var(--text)}
+  .chip[data-press-type="first"][aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+  .chip[data-press-type="early"][aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#2a1405}
+  .chip[data-press-type="era"][aria-pressed="true"]{background:var(--bluegrey);border-color:var(--bluegrey);color:var(--era-ink)}
+  .chip[data-press-type="modern"][aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#04231e}
+  .chip[data-press-type="unclassified"][aria-pressed="true"]{background:#8a8174;border-color:#8a8174;border-style:solid;color:#171410}
+  .legend{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:6px}
+  .legend ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  @media(min-width:860px){.legend ul{grid-template-columns:1fr 1fr}}
+  .legend li{font-size:.94rem;color:var(--muted);line-height:1.4}
+  .legend strong{color:var(--text)}
+  .dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:8px;vertical-align:-1px;border:2px solid}
+  .dot.first,.dot.grail{background:var(--lime);border-color:var(--lime)}
+  .dot.early{background:var(--orange);border-color:var(--orange)}
+  .dot.era{background:var(--bluegrey);border-color:var(--bluegrey)}
+  .dot.modern{background:var(--teal);border-color:var(--teal)}
+  .dot.unclassified{background:transparent;border-color:#6f675c;border-style:dashed}
+  /* quick views / toggles */
+  .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}
+  @media(min-width:860px){.quick{grid-template-columns:repeat(4,1fr)}}
+  .quick button{min-height:68px;font-size:1.02rem;font-weight:750;border-radius:14px;cursor:pointer;
+    border:2px solid var(--line);background:var(--panel);color:var(--text);padding:10px 12px;text-align:left;font-family:inherit}
+  .quick button small{display:block;font-weight:500;color:var(--muted);font-size:.82rem;margin-top:3px;line-height:1.3}
+  .quick button[aria-pressed="true"]{background:var(--amber);color:#1a1405;border-color:var(--amber)}
+  .quick button[aria-pressed="true"] small{color:#4a3808}
+  /* filters */
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .filters select,.filters input{width:100%;min-height:58px;font-size:1.02rem;padding:10px 12px;border-radius:12px;
+    border:2px solid var(--line);background:var(--panel);color:var(--text);font-family:inherit}
+  .filters .wide{grid-column:span 2}
+  @media(min-width:860px){.filters{grid-template-columns:repeat(3,1fr)}.filters .wide{grid-column:auto}}
+  .decadechips .chip{min-height:52px;font-size:.98rem;padding:8px 14px}
+  .rowline{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:4px 0 18px}
+  #showing{font-size:1.08rem;font-weight:750}
+  #showing span{color:var(--muted);font-weight:550}
+  #clear{min-height:52px;padding:10px 20px;font-size:1rem;font-weight:750;border-radius:12px;cursor:pointer;
+    border:2px solid var(--amber);background:transparent;color:var(--amber);font-family:inherit}
+  /* picker */
+  .picker{margin:0 0 22px}
+  #pickBtn{width:100%;min-height:76px;font-size:1.3rem;font-weight:850;border-radius:16px;cursor:pointer;
+    border:2px solid var(--amber);background:var(--amber);color:#1a1405;padding:12px 18px;font-family:inherit}
+  #pickBtn small{display:block;font-size:.88rem;font-weight:600;color:#4a3808;margin-top:3px}
+  #pickResult{display:none;margin-top:12px;background:var(--panel);border:2px solid var(--amber);
+    border-radius:16px;padding:20px 18px}
+  #pickResult.open{display:block}
+  #pickResult .eyebrow{color:var(--amber);font-weight:800;font-size:.92rem;margin:0 0 8px}
+  #pickResult .partist{font-size:1.9rem;font-weight:850;line-height:1.12;margin:0;overflow-wrap:anywhere}
+  #pickResult .palbum{font-size:1.35rem;line-height:1.25;margin:4px 0 0;overflow-wrap:anywhere}
+  #pickResult .pmeta{color:var(--muted);font-size:1.02rem;margin:10px 0 0}
+  #pickResult .pempty{font-size:1.15rem;margin:0}
+  .pickactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .pickactions button{min-height:58px;padding:10px 20px;font-size:1.02rem;font-weight:800;border-radius:12px;
+    cursor:pointer;font-family:inherit}
+  #pickAgain{background:var(--amber);border:2px solid var(--amber);color:#1a1405}
+  #pickDetail{background:transparent;border:2px solid var(--line);color:var(--text)}
+  /* breakdown */
+  details.break{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 16px 14px;margin-bottom:22px}
+  details.break summary{min-height:56px;display:flex;align-items:center;font-size:1.1rem;font-weight:800;cursor:pointer}
+  .breakgrid{display:grid;gap:22px}
+  @media(min-width:900px){.breakgrid{grid-template-columns:1fr 1fr 1fr}}
+  .break h3{margin:6px 0 10px;font-size:1rem;color:var(--amber)}
+  .barbtn{display:grid;grid-template-columns:118px 1fr auto;gap:10px;align-items:center;width:100%;
+    min-height:48px;padding:6px 4px;background:none;border:0;border-bottom:1px solid var(--line);
+    color:var(--text);font-size:.95rem;cursor:pointer;text-align:left;font-family:inherit}
+  .barbtn .track{height:16px;background:var(--panel2);border-radius:8px;overflow:hidden}
+  .barbtn .fill{display:block;height:100%;background:var(--amber);border-radius:8px}
+  .barbtn .nums{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .breaknote{color:var(--muted);font-size:.86rem;margin:12px 0 2px}
+  /* list */
+  #list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  @media(min-width:860px){#list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  .card .top>span:first-child{min-width:0}
+  .artist,.album{overflow-wrap:anywhere}
+  .card{display:block;width:100%;text-align:left;cursor:pointer;background:var(--panel);
+    border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--text);font:inherit}
+  .card:active{background:var(--panel2)}
+  .card .top{display:flex;gap:14px;justify-content:space-between;align-items:flex-start}
+  .artist{font-size:1.22rem;font-weight:820;line-height:1.2}
+  .album{font-size:1.08rem;line-height:1.3;margin-top:3px}
+  .val{text-align:right;flex:none}
+  .val .v{font-size:1.3rem;font-weight:820;color:var(--amber);font-variant-numeric:tabular-nums;line-height:1.1}
+  .val .vl{font-size:.74rem;color:var(--muted)}
+  .meta{color:var(--muted);font-size:.94rem;margin-top:9px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+  .badge{font-size:.84rem;font-weight:800;padding:5px 11px;border-radius:999px;border:2px solid;white-space:nowrap;line-height:1.25}
+  .badge.first,.badge.grail{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+  .badge.early{background:var(--orange);border-color:var(--orange);color:#2a1405}
+  .badge.era{border-color:var(--bluegrey);color:var(--era-ink);background:var(--bluegrey)}
+  .badge.modern{border-color:var(--teal);color:var(--teal);background:#12302c}
+  .badge.unclassified{border-color:#6f675c;border-style:dashed;color:var(--grey)}
+  .badge.stamper{border-color:var(--lime);color:var(--lime)}
+  .badge.washed{border-color:var(--green);color:var(--green)}
+  .badge.warn{border-color:var(--red);color:var(--red)}
+  .badge.blank{border-color:#8a8174;color:var(--muted)}
+  .empty{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 20px;font-size:1.1rem}
+  footer{color:var(--muted);font-size:.88rem;margin-top:30px;line-height:1.5}
+  /* detail */
+  #overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:none}
+  #overlay.open{display:block}
+  .sheet{position:absolute;left:0;right:0;bottom:0;max-height:92dvh;overflow:auto;background:#1a1816;
+    border-top:3px solid var(--amber);border-radius:20px 20px 0 0;
+    padding:20px 18px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  @media(min-width:760px){.sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);
+    width:min(680px,94vw);border:2px solid var(--line);border-radius:20px}}
+  .sheet h2{font-size:1.5rem;margin:0 56px 2px 0;line-height:1.2}
+  .sheet .alb{font-size:1.2rem;margin:0 56px 4px 0}
+  .sheet .ref{color:var(--amber);font-weight:800;margin:0 0 10px}
+  .sheet .badges{margin:0 0 10px}
+  #dPressingDef{color:var(--muted);font-size:.96rem;margin:0 0 14px;line-height:1.45}
+  #dPressingDef strong{color:var(--text)}
+  #close{position:absolute;top:14px;right:14px;min-width:56px;min-height:56px;font-size:1.4rem;
+    border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer}
+  dl{display:grid;grid-template-columns:1fr;gap:0;margin:0}
+  .frow{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:11px 2px;border-top:1px solid var(--line)}
+  dt{color:var(--muted);font-weight:750;font-size:.94rem;overflow-wrap:anywhere}
+  dd{margin:0;font-size:1.02rem;overflow-wrap:anywhere}
+  dd.blank{color:#8a8174}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* ===== covers =====
+     Real artwork stays completely clean: no disc graphic and no artist/album
+     text over it, anywhere. The disc + typography below belong only to
+     placeholder sleeves (unmatched records and image-error fallback). */
+  .cover{display:block;position:relative;container-type:inline-size;overflow:hidden;border-radius:12px;
+    background:var(--panel2);border:1px solid var(--line);flex:none}
+  .cover img{display:block;width:100%;height:100%;object-fit:cover}
+  .cover.real .disc,.cover.real .ph-text{display:none}
+  .cover.ph{border:0;color:#fff8ec;
+    background:
+      radial-gradient(circle at 88% -10%, hsl(var(--ph-hue) 70% 55% / .55), transparent 55%),
+      linear-gradient(155deg, hsl(var(--ph-hue) 48% 30%), hsl(calc(var(--ph-hue) + 36) 55% 13%) 78%)}
+  .cover.ph::before{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(115deg, transparent 0 26px, rgba(255,255,255,.045) 26px 27px)}
+  .cover.ph .disc{position:absolute;width:76%;aspect-ratio:1;border-radius:50%;
+    right:-24%;bottom:-26%;border:2px solid rgba(255,255,255,.16);
+    background:repeating-radial-gradient(circle,#141210 0 3px,#26221d 3px 5px);
+    box-shadow:0 6px 24px rgba(0,0,0,.5)}
+  .cover.ph .disc .label{position:absolute;inset:31%;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:hsl(var(--ph-hue) 62% 44%);color:#fff8ec;font-weight:850;letter-spacing:.05em;font-size:8.5cqw}
+  .cover.ph .disc .label::after{content:"";position:absolute;width:15%;height:15%;border-radius:50%;background:#141210}
+  .cover.ph .ph-text{position:absolute;left:0;top:0;right:16%;padding:8% 0 0 8%}
+  .cover.ph .ph-artist{display:block;font-size:9.6cqw;font-weight:850;line-height:1.14;letter-spacing:.01em;
+    text-transform:uppercase;overflow-wrap:anywhere;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+  .cover.ph .ph-album{display:block;font-size:7.8cqw;line-height:1.28;margin-top:4%;color:rgba(255,248,236,.88);
+    font-family:Georgia,"Times New Roman",serif;font-style:italic;overflow-wrap:anywhere}
+  .cover.ph.genre-classical .ph-artist{font-family:Georgia,"Times New Roman",serif;text-transform:none;letter-spacing:0}
+  .cover.ph.genre-classical .ph-album{font-style:normal}
+  /* small tile (collector list, pile): disc + initials only */
+  .cover.ph.small .disc{width:88%;right:-30%;bottom:-34%}
+  .cover.ph.small .disc .label{font-size:15cqw}
+  .card .thumb{width:76px;height:76px}
+  .card .mid{flex:1;min-width:0}
+  #pickResult .pickflex{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+  #pickResult .pickcover{width:180px;height:180px}
+  #pickResult .picktext{flex:1;min-width:min(260px,100%)}
+  #dCover{width:min(240px,70vw);aspect-ratio:1;margin:0 0 16px}
+  #dCoverNote{color:var(--muted);font-size:.88rem;margin:-6px 0 14px}
+
+  /* ===== guest / picking view (dinner-table tablet) ===== */
+  #guestView{max-width:1280px;padding-top:8px}
+  .guesthead{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .headbtns{display:flex;gap:10px;align-items:center;flex:none;margin-left:auto}
+  #fsToggle{flex:none;width:52px;height:52px;min-width:52px;min-height:52px;padding:0;display:flex;
+    align-items:center;justify-content:center;border-radius:12px;border:2px solid var(--line);
+    background:transparent;color:var(--muted);cursor:pointer;font-family:inherit}
+  #fsToggle[hidden]{display:none}
+  #fsToggle svg{width:24px;height:24px;display:block}
+  #fsToggle .fs-exit{display:none}
+  #fsToggle[aria-pressed="true"] .fs-enter{display:none}
+  #fsToggle[aria-pressed="true"] .fs-exit{display:block}
+  @media(max-width:640px){#fsToggle{width:46px;height:46px;min-width:46px;min-height:46px}.headbtns{gap:8px}}
+  .guesthead h1{font-size:1.85rem;margin:0;line-height:1.05}
+  .guesthead .sub{margin:2px 0 0;font-size:.95rem}
+  .cd-short{display:none}
+  #toCollector{flex:none;min-height:42px;padding:7px 14px;font-size:.92rem;font-weight:700;border-radius:12px;
+    border:2px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:inherit}
+  #toGuest{min-height:52px;padding:10px 18px;font-size:1rem;font-weight:800;border-radius:12px;margin-bottom:14px;
+    border:2px solid var(--amber);background:transparent;color:var(--amber);cursor:pointer;font-family:inherit}
+  .guestsearch{display:flex;gap:10px;margin:8px 0 0}
+  .guestsearch input{flex:1;min-width:0;min-height:44px;font-size:1.08rem;padding:8px 15px;border-radius:14px;
+    border:2px solid var(--line);background:var(--panel);color:var(--text);font-family:inherit}
+  .guestsearch input::placeholder{color:#9d9486}
+  #gReset{min-height:44px;padding:8px 20px;font-size:1.02rem;font-weight:800;border-radius:14px;cursor:pointer;
+    border:2px solid var(--line);background:var(--panel);color:var(--text);font-family:inherit}
+  .frow2{display:flex;gap:9px;align-items:center;margin-top:5px}
+  .frow2 .fl{flex:none;width:62px;font-weight:800;color:var(--muted);font-size:.9rem;white-space:nowrap}
+  .frow2 .chips{margin:0;gap:6px}
+  .gchip{min-height:42px;padding:5px 15px;font-size:.99rem;font-weight:800;border-radius:999px;cursor:pointer;
+    border:2px solid var(--line);background:var(--panel);color:var(--text);font-family:inherit}
+  .gchip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1a1405}
+  #gSpecialChips .gchip[data-v="first"],#gSpecialChips .gchip[data-v="grails"]{border-color:var(--lime);color:var(--lime)}
+  #gSpecialChips .gchip[data-v="first"][aria-pressed="true"],
+  #gSpecialChips .gchip[data-v="grails"][aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+  .dealbtns{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:10px 0 2px}
+  .dealbtns button{min-height:54px;border-radius:14px;cursor:pointer;font-family:inherit;padding:7px 14px;
+    font-size:1.2rem;font-weight:850}
+  .dealbtns button small{display:block;font-size:.8rem;font-weight:600;margin-top:0}
+  #surpriseBtn{background:var(--amber);border:2px solid var(--amber);color:#1a1405}
+  #surpriseBtn small{color:#4a3808}
+  #deal3Btn{background:transparent;border:2px solid var(--amber);color:var(--amber)}
+  #deal3Btn small{color:var(--muted)}
+  #dealPanel{display:none;margin:16px 0 6px;background:var(--panel);border:2px solid var(--amber);
+    border-radius:18px;padding:18px}
+  #dealPanel.open{display:block}
+  #dealPanel h2{margin:0 0 14px;font-size:1.4rem}
+  #dealCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;align-items:stretch}
+  #dealCards.single{max-width:400px;margin:0 auto}
+  .dealcard{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;
+    width:100%;height:100%;text-align:left;cursor:pointer;background:var(--panel2);
+    border:1px solid var(--line);border-radius:16px;padding:12px;color:var(--text);font:inherit}
+  .dealcard .cover{width:100%;aspect-ratio:1}
+  .dealcard.inpile{border:2px solid var(--green)}
+  .dartist{display:block;font-size:1.18rem;font-weight:850;line-height:1.2;margin-top:11px;min-height:1.2em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dalbum{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;
+    font-size:1.05rem;line-height:1.3;margin-top:2px;height:2.6em;overflow-wrap:break-word}
+  .dyear{display:block;color:var(--muted);font-size:.95rem;line-height:1.3;margin-top:3px;min-height:1.3em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dealactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .dealactions button{min-height:56px;padding:10px 22px;font-size:1.05rem;font-weight:800;border-radius:12px;
+    cursor:pointer;font-family:inherit}
+  #redealBtn{background:var(--amber);border:2px solid var(--amber);color:#1a1405}
+  #dealClose{background:transparent;border:2px solid var(--line);color:var(--text)}
+  #pile{margin:8px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 15px}
+  #pile h2{margin:0;font-size:1.08rem;display:inline}
+  #pile .pileempty{color:var(--muted);margin:0 0 0 10px;font-size:.96rem;display:inline}
+  #pileBody{display:inline}
+  #pileTitle:focus{outline:none}
+  #clearPile{float:right;min-height:40px;padding:6px 15px;margin-left:12px;font-size:.92rem;font-weight:800;
+    border-radius:11px;cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--text);font-family:inherit}
+  #clearPile:active{background:var(--panel2)}
+  #pileItems{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;clear:both;align-items:stretch}
+  .pileitem{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);
+    border-radius:14px;padding:9px 6px 9px 9px;max-width:100%;flex:1 1 300px}
+  .pileitem .cover{width:62px;height:62px}
+  .pileitem .ptext{flex:1;min-width:0}
+  .pileitem .partist2{display:block;font-weight:800;line-height:1.2;min-height:1.2em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pileitem .palbum2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;
+    color:var(--muted);font-size:.92rem;line-height:1.25;height:2.5em;overflow-wrap:break-word}
+  .pileitem .remove{flex:none;min-width:50px;min-height:50px;font-size:1.15rem;border-radius:12px;cursor:pointer;
+    border:2px solid var(--line);background:transparent;color:var(--text);font-family:inherit}
+  #gShowing{color:var(--muted);font-size:.95rem;margin:8px 0 8px}
+  #gGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(172px,100%),1fr));gap:14px;align-items:stretch}
+  .gcard{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;
+    width:100%;height:100%;text-align:left;cursor:pointer;background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;padding:11px;color:var(--text);font:inherit}
+  .gcard:active{background:var(--panel2)}
+  .gcard .cover{width:100%;aspect-ratio:1}
+  .gcard.inpile{border:2px solid var(--green);padding:10px}
+  .gcard.excluded{opacity:.42}
+  .gartist{display:block;font-size:1.04rem;font-weight:850;line-height:1.22;margin-top:10px;min-height:1.22em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .galbum{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;
+    font-size:.98rem;line-height:1.3;margin-top:2px;height:2.6em;overflow-wrap:break-word}
+  .gyear{display:block;color:var(--muted);font-size:.9rem;line-height:1.3;margin-top:3px;min-height:1.3em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gtags{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+  /* fixed badge zone: room for two stacked badges on every card, so bottoms align */
+  .gcard .gtags,.dealcard .gtags{min-height:68px;align-content:flex-start}
+  .gtag{font-size:.78rem;font-weight:850;padding:4px 10px;border-radius:999px;border:2px solid;
+    white-space:nowrap;line-height:1.25;letter-spacing:.01em}
+  .gtag.first,.gtag.grail{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+  .gtag.early{background:var(--orange);border-color:var(--orange);color:#2a1405}
+  .gtag.era{border-color:var(--bluegrey);color:var(--era-ink);background:var(--bluegrey)}
+  .gtag.modern{border-color:var(--teal);color:var(--teal);background:#12302c}
+  .gtag.unclassified{border-color:#6f675c;border-style:dashed;color:var(--grey)}
+  .pileitem .gtags{margin-top:7px;min-height:61px;align-content:flex-start}
+  .pileitem .gtag{font-size:.72rem;padding:3px 8px}
+  .gempty{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 20px;
+    font-size:1.12rem;grid-column:1/-1;text-align:center}
+  .gempty button{min-height:56px;padding:10px 26px;font-size:1.05rem;font-weight:850;border-radius:12px;cursor:pointer;
+    border:2px solid var(--amber);background:var(--amber);color:#1a1405;font-family:inherit;margin-top:14px}
+  /* guest detail */
+  #guestOverlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:none}
+  #guestOverlay.open{display:block}
+  .gsheet{position:absolute;left:0;right:0;bottom:0;max-height:94dvh;overflow:auto;background:#1a1816;
+    border-top:3px solid var(--amber);border-radius:20px 20px 0 0;text-align:center;
+    padding:22px 20px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  @media(min-width:760px){.gsheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);
+    width:min(560px,94vw);border:2px solid var(--line);border-radius:20px}}
+  #gdCover{width:min(330px,78vw);aspect-ratio:1;margin:0 auto 18px}
+  .gsheet h2{font-size:1.8rem;margin:0;line-height:1.15;overflow-wrap:anywhere}
+  .gsheet .galb2{font-size:1.3rem;margin:5px 0 0;overflow-wrap:anywhere}
+  .gsheet .gmeta{color:var(--muted);font-size:1.05rem;margin:10px 0 0}
+  .gsheet .gpress{font-size:1.05rem;margin:12px 0 0;min-height:1.4em;
+    display:flex;flex-direction:column;align-items:center;gap:8px}
+  .gsheet .gtags{justify-content:center;margin-top:0}
+  .gsheet .gtag{font-size:.95rem;padding:6px 14px}
+  .gsheet .gstamper{color:var(--muted);font-size:1rem}
+  .gsheet .gcond{color:var(--muted);font-size:.99rem;line-height:1.4;margin:10px 0 0}
+  .gsheet .gcond .gcondlabel{font-weight:800;color:var(--text)}
+  .gsheet .gcond .ggrade{color:var(--text);font-weight:750}
+  .gactions{display:grid;gap:10px;margin-top:18px}
+  .gactions button{min-height:66px;font-size:1.15rem;font-weight:850;border-radius:14px;cursor:pointer;font-family:inherit}
+  #gdPlay{background:var(--amber);border:2px solid var(--amber);color:#1a1405}
+  #gdNot{background:transparent;border:2px solid var(--line);color:var(--text)}
+  #gdBack{background:transparent;border:0;color:var(--muted);min-height:56px}
+  @media(min-width:760px){.gactions{grid-template-columns:1fr 1fr}.gactions #gdBack{grid-column:1/-1}}
+  /* phone: keep question, buttons, chips AND tiles in the first screen */
+  @media(max-width:640px){
+    #guestView{padding:10px 12px 48px}
+    .guesthead{align-items:center}
+    .guesthead h1{font-size:1.42rem;white-space:nowrap}
+    .guesthead .sub{display:none}
+    .cd-full{display:none}
+    .cd-short{display:inline}
+    #toCollector{min-height:42px;padding:7px 11px;font-size:.86rem}
+    .guestsearch{margin-top:8px}
+    .guestsearch input{min-height:44px;font-size:1.02rem;padding:8px 13px}
+    #gReset{min-height:44px;padding:8px 15px}
+    .frow2{gap:7px;margin-top:5px}
+    .frow2 .fl{width:54px;font-size:.82rem;white-space:nowrap}
+    .frow2 .chips{gap:5px}
+    .gchip{min-height:40px;padding:4px 11px;font-size:.92rem}
+    .dealbtns{gap:9px;margin-top:9px}
+    .dealbtns button{min-height:50px;font-size:1.12rem;padding:7px 8px}
+    .dealbtns button small{display:none}
+    #pile{padding:8px 13px;margin-top:8px}
+    #gShowing{margin:7px 0 7px}
+    #gGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .gcard{padding:9px}
+    .gcard.inpile{padding:8px}
+    .gtag{font-size:.7rem;padding:3px 8px}
+    .gcard .gtags,.dealcard .gtags{min-height:61px}
+    .gsheet .gtag{font-size:.95rem;padding:6px 14px}
+  }
+
+  /* ===== real covers + fix-on-the-tablet ===== */
+  .cover img{background:var(--panel2)}
+  .gcovernote{color:var(--muted);font-size:.9rem;line-height:1.4;margin:12px auto 0;max-width:460px}
+  .fixcoverbtn{display:inline-block;margin-top:10px;min-height:44px;padding:8px 18px;font-size:.95rem;font-weight:750;
+    border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:inherit}
+  .fixcoverbtn:active{background:var(--panel2);color:var(--text)}
+  #dFix{margin:0 0 14px}
+  #fixOverlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.82);display:none}
+  #fixOverlay.open{display:block}
+  .fixsheet{position:absolute;left:0;right:0;bottom:0;max-height:94dvh;overflow:auto;background:#1a1816;
+    border-top:3px solid var(--amber);border-radius:20px 20px 0 0;
+    padding:20px 18px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  @media(min-width:760px){.fixsheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);
+    width:min(760px,95vw);border:2px solid var(--line);border-radius:20px}}
+  .fixsheet h2{font-size:1.45rem;margin:0 56px 2px 0;line-height:1.2}
+  .fixsheet .fixsub{color:var(--muted);margin:0 56px 14px 0;font-size:.98rem}
+  #fixClose{position:absolute;top:14px;right:14px;min-width:56px;min-height:56px;font-size:1.4rem;
+    border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer}
+  .fixcurrent{display:flex;gap:16px;align-items:center;margin:0 0 16px}
+  .fixcurrent .cover{width:104px;height:104px}
+  .fixcurrent p{margin:0;color:var(--muted);font-size:.96rem;line-height:1.45}
+  .fixcurrent p strong{color:var(--text)}
+  .fixrow{display:flex;gap:10px;margin:0 0 8px}
+  .fixrow input{flex:1;min-width:0;min-height:54px;font-size:1.05rem;padding:10px 14px;border-radius:12px;
+    border:2px solid var(--line);background:var(--panel);color:var(--text);font-family:inherit}
+  .fixrow button,.fixactions button,.overridebtns button{min-height:54px;padding:10px 20px;font-size:1rem;font-weight:800;
+    border-radius:12px;cursor:pointer;font-family:inherit;border:2px solid var(--line);background:transparent;color:var(--text)}
+  #fixSearchBtn{background:var(--amber);border-color:var(--amber);color:#1a1405}
+  #fixStatus{color:var(--muted);font-size:.95rem;margin:8px 0 12px;min-height:1.4em}
+  #fixStatus .ok{color:var(--green);font-weight:800}
+  #fixCandidates{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:12px;margin:0 0 18px}
+  .fixcand{display:flex;flex-direction:column;text-align:left;cursor:pointer;background:var(--panel2);
+    border:2px solid var(--line);border-radius:14px;padding:9px;color:var(--text);font:inherit}
+  .fixcand:active{border-color:var(--amber)}
+  .fixcand img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;display:block;background:var(--panel)}
+  .fixcand .fc-artist{font-weight:800;font-size:.92rem;line-height:1.25;margin-top:8px;overflow-wrap:anywhere}
+  .fixcand .fc-album{color:var(--muted);font-size:.88rem;line-height:1.3;overflow-wrap:anywhere}
+  .fixcand .fc-source{color:var(--amber);font-size:.8rem;font-weight:800;margin-top:5px}
+  .fixsheet h3{font-size:1.05rem;margin:18px 0 8px}
+  .fixactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .fixactions #fixDone{background:var(--amber);border-color:var(--amber);color:#1a1405}
+  .fixnote{color:var(--muted);font-size:.9rem;line-height:1.45;margin:12px 0 0}
+  details.overrides{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 16px 16px;margin:0 0 22px}
+  details.overrides summary{min-height:56px;display:flex;align-items:center;font-size:1.08rem;font-weight:800;cursor:pointer}
+  details.overrides p{color:var(--muted);font-size:.95rem;line-height:1.5;margin:6px 0 12px}
+  #overrideJson{width:100%;min-height:110px;font-size:.92rem;padding:12px;border-radius:12px;resize:vertical;
+    border:2px solid var(--line);background:var(--bg);color:var(--text);font-family:ui-monospace,Menlo,Consolas,monospace}
+  .overridebtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  #overrideStatus{color:var(--muted);font-size:.95rem;margin:12px 0 0;min-height:1.4em}
+  #overrideStatus .ok{color:var(--green);font-weight:800}
+  @media(max-width:640px){.fixrow{flex-wrap:wrap}.fixrow input{flex:1 1 100%}.fixrow button{flex:1}}
+</style>
+</head>
+<body>
+
+
+<main id="guestView">
+  <div class="guesthead">
+    <div>
+      <h1>VINYL SELECTOR</h1>
+    </div>
+    <div class="headbtns">
+      <button id="fsToggle" type="button" aria-label="Toggle full screen" aria-pressed="false" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fs-enter" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-exit" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+      <button id="toCollector" type="button"><span class="cd-full">Collector details</span><span class="cd-short">Collector</span></button>
+    </div>
+  </div>
+
+  <div class="guestsearch">
+    <input id="gSearch" type="search" placeholder="Search artist or album" autocomplete="off" aria-label="Search artist or album">
+    <button id="gReset" type="button">Reset</button>
+  </div>
+
+  <div class="frow2"><span class="fl" id="gGenreLabel">Genre</span>
+    <div class="chips" id="gGenreChips" role="group" aria-labelledby="gGenreLabel"></div></div>
+  <div class="frow2"><span class="fl" id="gEraLabel">Era</span>
+    <div class="chips" id="gEraChips" role="group" aria-labelledby="gEraLabel"></div></div>
+  <div class="frow2"><span class="fl" id="gSpecialLabel">Special</span>
+    <div class="chips" id="gSpecialChips" role="group" aria-labelledby="gSpecialLabel"></div></div>
+
+  <div class="dealbtns">
+    <button id="surpriseBtn" type="button">Surprise us</button>
+    <button id="deal3Btn" type="button">Deal us 3</button>
+  </div>
+
+  <section id="dealPanel" aria-live="polite">
+    <h2 id="dealTitle"></h2>
+    <div id="dealCards"></div>
+    <div class="dealactions">
+      <button id="redealBtn" type="button">Deal again</button>
+      <button id="dealClose" type="button">Close</button>
+    </div>
+  </section>
+
+  <section id="pile" aria-live="polite">
+    <h2 id="pileTitle" tabindex="-1">Tonight&rsquo;s pile</h2>
+    <button id="clearPile" type="button" hidden>Clear pile</button>
+    <div id="pileBody"></div>
+  </section>
+
+  <p id="gShowing" aria-live="polite"></p>
+  <section id="gGrid" aria-label="Album covers"></section>
+
+</main>
+
+<main id="collectorView" hidden>
+  <button id="toGuest" type="button">← Back to picking</button>
+  <h1>Vinyl Collection — collector details</h1>
+  <p class="sub">Pick something to listen to from <strong>200 records, AK-001 to AK-200</strong>. Filter by pressing type, genre, decade or artist — then use the picker, or browse the list. Values are in Singapore dollars (S$).</p>
+
+  <section class="stats" aria-label="Collection at a glance">
+    <div class="stat"><div class="n">200</div><div class="d">records, AK-001 to AK-200</div></div>
+    <div class="stat"><div class="n">S$8,881</div><div class="d">total value in SGD, all 200 added up</div></div>
+    <div class="stat"><div class="n">48 first</div><div class="d">first / original pressings — PRESS = 1 in your sheet</div></div>
+    <div class="stat"><div class="n">53 grails</div><div class="d">GRAIL marked P0 (27), P1 (16) or P2 (10)</div></div>
+    <div class="stat"><div class="n">49 washed</div><div class="d">cleaned and ready to play</div></div>
+    <div class="stat"><div class="n">S$35</div><div class="d">median value in SGD — half the records are S$35 or less</div></div>
+  </section>
+
+  <details class="overrides" id="overridesPanel">
+    <summary id="overrideSummary">Cover fixes on this tablet · 0</summary>
+    <p id="overrideIntro">Covers you fix with “Fix cover” are saved on this tablet and win over the built-in covers everywhere. Export them here as a backup, or import a backup after changing tablet or browser. Import replaces the fixes currently saved here.</p>
+    <label class="flabel" for="overrideJson">Cover-fix backup (JSON)</label>
+    <textarea id="overrideJson" aria-label="Cover-fix backup JSON" placeholder="Export fills this box — or paste a backup here, then tap Import." autocomplete="off" spellcheck="false"></textarea>
+    <div class="overridebtns">
+      <button id="exportOverrides" type="button">Export fixes</button>
+      <button id="copyOverrides" type="button">Copy backup</button>
+      <button id="importOverrides" type="button">Import fixes</button>
+      <button id="clearOverrides" type="button">Clear all fixes</button>
+    </div>
+    <p id="overrideStatus" aria-live="polite"></p>
+  </details>
+
+  <div class="searchwrap">
+    <label class="flabel" for="search">Search artist, album, Ref, pressing, matrix or notes</label>
+    <input id="search" type="search" placeholder="e.g. Pink Floyd, AK-190, first, WARPLP…" autocomplete="off">
+  </div>
+
+  <h2 class="sec">Pressing type</h2>
+  <p class="sechint">Tap one to filter. Types come from the PRESS column in your sheet; the raw PRESS value stays visible in each record’s details.</p>
+  <div class="chips" id="pressChips" role="group" aria-label="Filter by pressing type">
+    <button type="button" class="chip" data-press-type="" aria-pressed="true">All pressings <span class="cnt">· 200</span></button>
+    <button type="button" class="chip" data-press-type="first" aria-pressed="false">First / original <span class="cnt">· 48</span></button>
+    <button type="button" class="chip" data-press-type="early" aria-pressed="false">Early numbered <span class="cnt">· 3</span></button>
+    <button type="button" class="chip" data-press-type="era" aria-pressed="false">ERA <span class="cnt">· 80</span></button>
+    <button type="button" class="chip" data-press-type="modern" aria-pressed="false">Modern reissue <span class="cnt">· 48</span></button>
+    <button type="button" class="chip" data-press-type="unclassified" aria-pressed="false">Pressing TBC <span class="cnt">· 21</span></button>
+  </div>
+  <div class="legend" aria-label="What each pressing type means">
+    <ul>
+      <li><span class="dot first"></span><strong>First / original · 48</strong> — PRESS = 1; a first / original pressing.</li>
+      <li><span class="dot early"></span><strong>Early numbered · 3</strong> — PRESS = 2 or 5; a numbered early pressing (2nd / 5th).</li>
+      <li><span class="dot era"></span><strong>ERA · 80</strong> — your PRESS code (meaning to confirm — mostly older pressings, none marked first).</li>
+      <li><span class="dot modern"></span><strong>Modern reissue · 48</strong> — PRESS = M, plus one 1997 reissue; a later reissue.</li>
+      <li><span class="dot unclassified"></span><strong>Pressing TBC · 21</strong> — PRESS blank; pressing to be confirmed.</li>
+      <li><span class="dot grail"></span><strong>★ Grail · 53</strong> — GRAIL marked P0 (27), P1 (16) or P2 (10); shown in lime alongside the pressing badge.</li>
+      <li><strong>Stamper 1, 2, …</strong> — from the STAMP column where present (28 records are Stamper 1).</li>
+    </ul>
+  </div>
+
+  <div class="quick">
+    <button id="btnAll" aria-pressed="true">All records<small>No quick-view filter</small></button>
+    <button id="btnAttention" aria-pressed="false">Needs attention · 72<small>Check Pressing, VALIDATE, missing year, or missing Pressing text</small></button>
+    <button id="btnGrails" aria-pressed="false">Grails only · 53<small>GRAIL marked P0, P1 or P2</small></button>
+    <button id="btnWashed" aria-pressed="false">Washed only · 49<small>Cleaned — ready to play</small></button>
+  </div>
+
+  <div class="filters">
+    <div class="wide"><label class="flabel" for="fArtist">Artist — type to search (131 artists)</label>
+      <input id="fArtist" type="search" list="artistList" placeholder="Type or choose an artist…" autocomplete="off">
+      <datalist id="artistList"></datalist>
+    </div>
+    <div><label class="flabel" for="fGenre">Genre</label><select id="fGenre"></select></div>
+    <div><label class="flabel" for="fDecade">Decade (YEAR BATCH)</label><select id="fDecade"></select></div>
+    <div><label class="flabel" for="fGrail">Grail level</label><select id="fGrail"></select></div>
+    <div><label class="flabel" for="fPressing">Pressing status (PRESSING)</label><select id="fPressing"></select></div>
+    <div><label class="flabel" for="fSort">Sort by</label>
+      <select id="fSort">
+        <option value="artist">Artist A–Z</option>
+        <option value="album">Album A–Z</option>
+        <option value="yearAsc">Year old → new</option>
+        <option value="yearDesc">Year new → old</option>
+        <option value="valueDesc">Value high → low</option>
+        <option value="valueAsc">Value low → high</option>
+        <option value="ref">Ref AK-001 → AK-200</option>
+      </select>
+    </div>
+  </div>
+
+  <label class="flabel" id="decadeChipsLabel">Decade — tap to filter</label>
+  <div class="chips decadechips" id="decadeChips" role="group" aria-labelledby="decadeChipsLabel"></div>
+
+  <div class="rowline">
+    <div id="showing" aria-live="polite"></div>
+    <button id="clear" type="button">Clear all filters</button>
+  </div>
+
+  <section class="picker" aria-label="Pick something to play">
+    <button id="pickBtn" type="button">Pick something to play<small>One random record from whatever the filters above leave showing</small></button>
+    <div id="pickResult" aria-live="polite"></div>
+  </section>
+
+  <details class="break">
+    <summary>Genre, decade &amp; pressing breakdown</summary>
+    <div class="breakgrid">
+      <div><h3>By genre</h3><div id="genreBars"></div></div>
+      <div><h3>By decade (YEAR BATCH)</h3><div id="decadeBars"></div></div>
+      <div><h3>By pressing type</h3><div id="pressBars"></div></div>
+    </div>
+    <p class="breaknote">Each row: records · total value in SGD. Tap a row to filter the list by it.</p>
+  </details>
+
+  <section id="list" aria-label="Records"></section>
+
+  <footer>Cover art is pre-matched album artwork (191 of 200; 9 placeholder sleeves where no confident match was found) and may differ from your exact pressing — tap a record and use “Fix cover” to correct any cover on this tablet. Built only from the Database tab of VinylCollection-24.xlsx. Pressing type is worked out from the PRESS column (1 = first / original, 2/5 = early numbered, ERA = your PRESS code (meaning to confirm), M = modern reissue, blank = pressing TBC); tap any record to see every field exactly as it appears in the sheet, raw PRESS and STAMP included. Values are Singapore dollars.</footer>
+</main>
+
+
+<div id="guestOverlay" role="dialog" aria-modal="true" aria-labelledby="gdArtist">
+  <div class="gsheet">
+    <div id="gdCoverWrap"></div>
+    <h2 id="gdArtist"></h2>
+    <p class="galb2" id="gdAlbum"></p>
+    <p class="gmeta" id="gdMeta"></p>
+    <p class="gpress" id="gdPress"></p>
+    <p class="gcond" id="gdCondition"></p>
+    <p class="gcovernote" id="gdCoverNote"></p>
+    <button id="gdFix" class="fixcoverbtn" type="button">Fix cover</button>
+    <div class="gactions">
+      <button id="gdPlay" type="button">Play this</button>
+      <button id="gdNot" type="button">Not tonight</button>
+      <button id="gdBack" type="button">Back</button>
+    </div>
+  </div>
+</div>
+
+<div id="overlay" role="dialog" aria-modal="true" aria-labelledby="dArtist">
+  <div class="sheet">
+    <button id="close" type="button" aria-label="Close details">✕</button>
+    <div id="dCoverWrap"></div>
+    <p id="dCoverNote"></p>
+    <button id="dFix" class="fixcoverbtn" type="button">Fix cover</button>
+    <h2 id="dArtist"></h2>
+    <p class="alb" id="dAlbum"></p>
+    <p class="ref" id="dRef"></p>
+    <div class="badges" id="dBadges"></div>
+    <p id="dPressingDef"></p>
+    <dl id="dFields"></dl>
+  </div>
+</div>
+
+
+<div id="fixOverlay" role="dialog" aria-modal="true" aria-labelledby="fixTitle">
+  <div class="fixsheet">
+    <button id="fixClose" type="button" aria-label="Close fix cover">✕</button>
+    <h2 id="fixTitle">Fix cover</h2>
+    <p class="fixsub" id="fixSub"></p>
+    <div class="fixcurrent">
+      <span id="fixCurrentWrap"></span>
+      <p id="fixCurrentNote"></p>
+    </div>
+    <label class="flabel" for="fixQuery">Search for the right cover</label>
+    <div class="fixrow">
+      <input id="fixQuery" type="search" autocomplete="off" aria-label="Search for the right cover">
+      <button id="fixSearchBtn" type="button">Search</button>
+    </div>
+    <p id="fixStatus" aria-live="polite"></p>
+    <div id="fixCandidates"></div>
+    <h3>Or paste an image link</h3>
+    <div class="fixrow">
+      <input id="fixUrl" type="url" inputmode="url" placeholder="https://…/cover.jpg" autocomplete="off" aria-label="Paste an image link">
+      <button id="fixUrlBtn" type="button">Use this image</button>
+    </div>
+    <div class="fixactions">
+      <button id="fixPlaceholder" type="button">Use placeholder</button>
+      <button id="fixReset" type="button">Reset to original</button>
+      <button id="fixDone" type="button">Done</button>
+    </div>
+    <p class="fixnote" id="fixSaveNote"></p>
+  </div>
+</div>
+
+<script>
+var RECORDS = [{"Ref":"AK-001","GENRE":"Alternative","ARTIST":"Apparet","ALBUM":"The Devils Walk","Pressing":"Mute STUMM334","Matrix":null,"VALUE":45,"YEAR":2011,"YEAR BATCH":"2010's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-002","GENRE":"Alternative","ARTIST":"Bjork","ALBUM":"Vespertine","Pressing":"TPLP101","Matrix":null,"VALUE":55,"YEAR":2001,"YEAR BATCH":"2000's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-003","GENRE":"Alternative","ARTIST":"Boards of Canada","ALBUM":"Music Has the Right to Children","Pressing":"warplp55r/skalp1","Matrix":"WARPLP 55 A/B","VALUE":550,"YEAR":1998,"YEAR BATCH":"1990's","Notes":"Highly Collectable - Original Pressing - Most valuable version","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":"NM","SLEEVE":"NM","PRESSING":"Checked"},{"Ref":"AK-004","GENRE":"Alternative","ARTIST":"Boards of Canada","ALBUM":"Geogaddi","Pressing":"warplp101r","Matrix":"8006602-01-A1","VALUE":250,"YEAR":2002,"YEAR BATCH":"2000's","Notes":"Original Pressing - Devoted Following - Runtime of 66:06","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"NM","PRESSING":"Checked"},{"Ref":"AK-005","GENRE":"Alternative","ARTIST":"Boards of Canada","ALBUM":"Inferno - Limited Edition Red Launch Pressing","Pressing":"2026 Release","Matrix":null,"VALUE":75,"YEAR":2026,"YEAR BATCH":"2020's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-006","GENRE":"Alternative","ARTIST":"Brian Eno","ALBUM":"Ambient Music for Airports","Pressing":"2018 - ENOLP6","Matrix":"178910E17A / ENOLP6-A / MISS ABBEY ROAD ROOM 3B","VALUE":45,"YEAR":1978,"YEAR BATCH":"1970's","Notes":"Highly Regarded 2018 Pressing - ABBEY ROAD","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-007","GENRE":"Alternative","ARTIST":"Chvrches","ALBUM":"The Bones of What you Believe","Pressing":"Virgin V3116 00602537459025","Matrix":null,"VALUE":45,"YEAR":2013,"YEAR BATCH":"2010's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-008","GENRE":"Alternative","ARTIST":"Depeche Mode","ALBUM":"See You - Extended","Pressing":"12 / MUTE 018","Matrix":null,"VALUE":20,"YEAR":1982,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-009","GENRE":"Alternative","ARTIST":"Depeche Mode","ALBUM":"Exciter","Pressing":"STUMM190 - 2014","Matrix":null,"VALUE":55,"YEAR":2001,"YEAR BATCH":"2000's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-010","GENRE":"Alternative","ARTIST":"Depeche Mode","ALBUM":"Delta Machine","Pressing":"Sony 88765460631 - 2013","Matrix":null,"VALUE":50,"YEAR":2013,"YEAR BATCH":"2010's","Notes":"Modern-Release","GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-011","GENRE":"Alternative","ARTIST":"Editors","ALBUM":"The Back Room","Pressing":"PKITCHENWARE KWX34 449.3011.010 - LC07800","Matrix":null,"VALUE":45,"YEAR":2005,"YEAR BATCH":"2000's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-012","GENRE":"Alternative","ARTIST":"Editors","ALBUM":"EBM","Pressing":"PIASR1280LP","Matrix":null,"VALUE":35,"YEAR":2022,"YEAR BATCH":"2020's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-013","GENRE":"Alternative","ARTIST":"Electric Light Orchestra","ALBUM":"A New World Record","Pressing":"UNITED UAG 30017 / UA-LA-679","Matrix":null,"VALUE":22,"YEAR":1976,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-014","GENRE":"Alternative","ARTIST":"Electric Light Orchestra","ALBUM":"Discovery","Pressing":"CBS CB271","Matrix":null,"VALUE":20,"YEAR":1979,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-015","GENRE":"Alternative","ARTIST":"Ghost Maps","ALBUM":"The Ocean to the River","Pressing":"CG09","Matrix":"First Press","VALUE":45,"YEAR":2013,"YEAR BATCH":"2010's","Notes":"Modern Release","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-016","GENRE":"Alternative","ARTIST":"Interpol","ALBUM":"Turn on the Bright Lights","Pressing":"MATADOR OLE 545-0","Matrix":"OLE 545-0 / 129382E 1/D","VALUE":50,"YEAR":2002,"YEAR BATCH":"2000's","Notes":"ReIssue - Good Pressing","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-017","GENRE":"Alternative","ARTIST":"Japan","ALBUM":"Tin Drum","Pressing":"VIRGIN 204 169-610","Matrix":null,"VALUE":35,"YEAR":1981,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-018","GENRE":"Alternative","ARTIST":"Jean Michel Jarre","ALBUM":"Oxygen / Equinox","Pressing":"POLYDOR 2310 555 / POLD 5007 - 2302 084","Matrix":"POLYDOR 2310 555 / POLD 5007 / 2302 084","VALUE":20,"YEAR":1978,"YEAR BATCH":"1970's","Notes":"Highly Regarded Pressing - Boxset Pressing - Compilation","GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-019","GENRE":"Alternative","ARTIST":"Jean Michel Jarre","ALBUM":"The Essential","Pressing":"Polydor Dreyfus - PROLP 3 - 817 003-1","Matrix":null,"VALUE":20,"YEAR":1983,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-020","GENRE":"Alternative","ARTIST":"Jon and Vangelis","ALBUM":"Short Stories","Pressing":"Polydor POLD 5030 / 2442 169","Matrix":null,"VALUE":15,"YEAR":1980,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-021","GENRE":"Alternative","ARTIST":"Klaus Schulze","ALBUM":"Picture Music","Pressing":"Ariola 27 583 ET","Matrix":null,"VALUE":35,"YEAR":1975,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-022","GENRE":"Alternative","ARTIST":"London Grammar","ALBUM":"Truth is a Beautiful Thing","Pressing":"LC 22599 / 89854 36121","Matrix":null,"VALUE":45,"YEAR":2017,"YEAR BATCH":"2010's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-023","GENRE":"Alternative","ARTIST":"London Grammar","ALBUM":"If You Wait","Pressing":"LC 22599 / 5051275064841","Matrix":null,"VALUE":50,"YEAR":2013,"YEAR BATCH":"2010's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-024","GENRE":"Alternative","ARTIST":"Massive Attack","ALBUM":"Mezzanine","Pressing":"0602537542253 (0602537540433)","Matrix":null,"VALUE":55,"YEAR":1998,"YEAR BATCH":"1990's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-025","GENRE":"Alternative","ARTIST":"New Order","ALBUM":"Technique","Pressing":"Factory Fact275 / 5016839302753","Matrix":"FACT 275 / Q Triangle 23378 / 1-1","VALUE":125,"YEAR":1989,"YEAR BATCH":"1980's","Notes":"Original Pressing - 1st Stamp - Dead Wax inscriptions Both Sides","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-06-28","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-026","GENRE":"Alternative","ARTIST":"Olafur Arnalds","ALBUM":"Re:Member","Pressing":"Mercury / Decca LC0171 00602567701323","Matrix":"First Press","VALUE":45,"YEAR":2018,"YEAR BATCH":"2010's","Notes":"Modern Release","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-027","GENRE":"Alternative","ARTIST":"OMD","ALBUM":"Dazzle Ships","Pressing":"V2261","Matrix":null,"VALUE":30,"YEAR":1983,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-028","GENRE":"Alternative","ARTIST":"Portishead","ALBUM":"Dummy","Pressing":"3797205 / BIEM/SDRM LC07192 2014","Matrix":null,"VALUE":45,"YEAR":1994,"YEAR BATCH":"1990's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-029","GENRE":"Alternative","ARTIST":"Portishead","ALBUM":"Portishead","Pressing":"314-539 189-1","Matrix":null,"VALUE":45,"YEAR":1997,"YEAR BATCH":"1990's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-030","GENRE":"Alternative","ARTIST":"Radiohead","ALBUM":"Kid A","Pressing":"XLLP782B / 3490407820","Matrix":"3G38574-01 / XLLP7823","VALUE":50,"YEAR":2000,"YEAR BATCH":"2000's","Notes":"Reissue - Good Pressing","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-031","GENRE":"Alternative","ARTIST":"Sigur Ros","ALBUM":"()","Pressing":"No markings of any sort on records or sleeves","Matrix":"TCLP 611 / 6664-02 C","VALUE":200,"YEAR":2002,"YEAR BATCH":"2000's","Notes":"Original Pressing - 2002 Fat Cat","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"NM","PRESSING":"Checked"},{"Ref":"AK-032","GENRE":"Alternative","ARTIST":"Sigur Ros","ALBUM":"Agaetis Byrjun","Pressing":"FatCat","Matrix":"A23/B23/C23/D23","VALUE":175,"YEAR":1999,"YEAR BATCH":"1990's","Notes":"Original Pressing - 2000 Fat Cat","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"NM","PRESSING":"Checked"},{"Ref":"AK-033","GENRE":"Alternative","ARTIST":"Terry Lee Brown","ALBUM":"Selected Remixes","Pressing":"PLAC LP 013-3 / LC 4675 GEMA","Matrix":null,"VALUE":25,"YEAR":1998,"YEAR BATCH":"1990's","Notes":"Modern Release","GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-034","GENRE":"Alternative","ARTIST":"The Mountain Goads","ALBUM":"Get Lonely","Pressing":"CAD 2614 - 2006","Matrix":null,"VALUE":40,"YEAR":null,"YEAR BATCH":null,"Notes":"Modern Release","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-035","GENRE":"Classical","ARTIST":"Bach","ALBUM":"Brandenburg Concertos 1 & 2 : Virtuosi of England : EMI","Pressing":null,"Matrix":null,"VALUE":18,"YEAR":1972,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-036","GENRE":"Classical","ARTIST":"Bach","ALBUM":"Brandenburg Concertos 1, 3 & 6 : Stuttgard Chamber Orchestra : Decca","Pressing":null,"Matrix":null,"VALUE":25,"YEAR":1956,"YEAR BATCH":"1950's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-037","GENRE":"Classical","ARTIST":"Bach","ALBUM":"Toccata & Fuge Dmoll : Preludium & Dufe D Maj: Karl Richter","Pressing":null,"Matrix":null,"VALUE":25,"YEAR":1964,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-038","GENRE":"Classical","ARTIST":"Beethoven","ALBUM":"The Age Of Revolutions","Pressing":null,"Matrix":null,"VALUE":10,"YEAR":1972,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-039","GENRE":"Classical","ARTIST":"Beethoven","ALBUM":"Deutsche Grammaphon : Wilhelm Kempff & Yehudi Menuhin","Pressing":null,"Matrix":null,"VALUE":45,"YEAR":1970,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-040","GENRE":"Classical","ARTIST":"Beethoven","ALBUM":"Deutsche Grammaphon : Wilhelm Kempff : Mondscheinsonate • Clair De Lune • Nocturnes","Pressing":null,"Matrix":null,"VALUE":35,"YEAR":1979,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-041","GENRE":"Classical","ARTIST":"Beethoven","ALBUM":"Symphony No 4: Boston Symphony Orchestra","Pressing":null,"Matrix":null,"VALUE":15,"YEAR":1971,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-042","GENRE":"Classical","ARTIST":"Beethoven","ALBUM":"Symphony No 5: Bavarian Radio Symphony Orchestra","Pressing":null,"Matrix":null,"VALUE":18,"YEAR":1981,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-043","GENRE":"Classical","ARTIST":"Beethoven","ALBUM":"Symphony No 5: Vienna Philharmonic Orchestra : Deutsche Grammaphon","Pressing":null,"Matrix":null,"VALUE":25,"YEAR":1970,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-044","GENRE":"Classical","ARTIST":"Beethoven","ALBUM":"Symphony No 6: London Phulharmonic","Pressing":null,"Matrix":null,"VALUE":15,"YEAR":1958,"YEAR BATCH":"1950's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-045","GENRE":"Classical","ARTIST":"Beethoven","ALBUM":"Serenade In D Major, Op. 25 For Flute, Violin And Viola / Trio In C Minor","Pressing":null,"Matrix":null,"VALUE":18,"YEAR":1951,"YEAR BATCH":"1950's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-046","GENRE":"Classical","ARTIST":"Beethoven","ALBUM":"Deutsche Grammaphon: Kempff : Moonlight / Pathetique / Appassionata","Pressing":null,"Matrix":null,"VALUE":40,"YEAR":1960,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-047","GENRE":"Classical","ARTIST":"Beethoven","ALBUM":"Symphony No 5: Berliner Philharmoniker - Von Karajan : Deutsche Grammaphon","Pressing":null,"Matrix":null,"VALUE":25,"YEAR":1962,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-048","GENRE":"Classical","ARTIST":"Beethoven","ALBUM":"Best Of: Telmak","Pressing":null,"Matrix":null,"VALUE":8,"YEAR":1984,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-049","GENRE":"Classical","ARTIST":"Beethoven","ALBUM":"Pastoral : Berlin Philharmonic : Von Karajan : Deutsche Grammaphon","Pressing":null,"Matrix":null,"VALUE":25,"YEAR":1962,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-050","GENRE":"Classical","ARTIST":"Beethoven","ALBUM":"Triple Concerto - Von Karajan : Berlin Philharmoniker : Von Karajan","Pressing":null,"Matrix":null,"VALUE":25,"YEAR":1980,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-051","GENRE":"Classical","ARTIST":"Debussy","ALBUM":"Images / Childrens Corner: Deutsche Grammaphon : Arturo Benedetti Michelangeli","Pressing":null,"Matrix":null,"VALUE":25,"YEAR":1971,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-052","GENRE":"Classical","ARTIST":"Dvorak","ALBUM":"New World Symphony & Dances: Munich Symphony Orchestra","Pressing":null,"Matrix":null,"VALUE":15,"YEAR":1988,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-053","GENRE":"Classical","ARTIST":"Dvorak","ALBUM":"New World Symphony : Vienna Philharmonic : Decca","Pressing":null,"Matrix":null,"VALUE":35,"YEAR":1961,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-054","GENRE":"Classical","ARTIST":"Dwor, Straszny","ALBUM":"The Haunterd Manon : Warsaw State Opera","Pressing":null,"Matrix":null,"VALUE":30,"YEAR":1972,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-055","GENRE":"Classical","ARTIST":"Handel","ALBUM":"Messiah: London Philharmonic Choir & Orchestra : Frederic Jackson","Pressing":null,"Matrix":null,"VALUE":20,"YEAR":1962,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-056","GENRE":"Classical","ARTIST":"Handel","ALBUM":"Messiah: London Philharmonic Choir & Orchestra: Douglas Camrey","Pressing":null,"Matrix":null,"VALUE":20,"YEAR":1972,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-057","GENRE":"Classical","ARTIST":"Handel","ALBUM":"Water Music - San Francisco Philharmonia Baroque Orchestra","Pressing":null,"Matrix":null,"VALUE":20,"YEAR":1988,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-058","GENRE":"Classical","ARTIST":"Holst","ALBUM":"The Planets : Bournemouth Symphony 1974:  First Pressing","Pressing":null,"Matrix":null,"VALUE":25,"YEAR":1974,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-059","GENRE":"Classical","ARTIST":"Holst","ALBUM":"The Planets : Los Angeles Philharmonic: 1971","Pressing":null,"Matrix":null,"VALUE":22,"YEAR":1971,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-060","GENRE":"Classical","ARTIST":"Holst","ALBUM":"The Planets : Bournemouth Symphony - 1974: Second Pressing","Pressing":null,"Matrix":null,"VALUE":18,"YEAR":1974,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-061","GENRE":"Classical","ARTIST":"Holst","ALBUM":"The Planets : Los Angeles Philharmonic: 1958","Pressing":null,"Matrix":null,"VALUE":35,"YEAR":1958,"YEAR BATCH":"1950's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-062","GENRE":"Classical","ARTIST":"London Philharmonic","ALBUM":"Various Marches","Pressing":null,"Matrix":null,"VALUE":10,"YEAR":1960,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-063","GENRE":"Classical","ARTIST":"Mahler","ALBUM":"Symphony No 5 & No 4: New York Philharmonic : 1946","Pressing":null,"Matrix":null,"VALUE":35,"YEAR":1946,"YEAR BATCH":"1940's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-064","GENRE":"Classical","ARTIST":"Mendelssohn","ALBUM":"Various","Pressing":null,"Matrix":null,"VALUE":12,"YEAR":1988,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"VALIDATE"},{"Ref":"AK-065","GENRE":"Classical","ARTIST":"Mozart","ALBUM":"Violin Concerto's 4 & 5 : Vienna Symphony Orchestra","Pressing":null,"Matrix":null,"VALUE":20,"YEAR":1957,"YEAR BATCH":"1950's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-066","GENRE":"Classical","ARTIST":"Mozart","ALBUM":"Horn Concertos: City Of London Symphony Orchestra","Pressing":null,"Matrix":null,"VALUE":15,"YEAR":1987,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-067","GENRE":"Classical","ARTIST":"Phil Coulter","ALBUM":"Classic Tranquility","Pressing":null,"Matrix":null,"VALUE":10,"YEAR":1983,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-068","GENRE":"Classical","ARTIST":"Rachmaninov","ALBUM":"Piano Concertos 1 & 2 : Peter Katin : London Philharmonic","Pressing":null,"Matrix":null,"VALUE":20,"YEAR":1971,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-069","GENRE":"Classical","ARTIST":"Rachmaninov","ALBUM":"Symphony No 1 : Andre Previn : London Symphony Orchestra","Pressing":null,"Matrix":null,"VALUE":25,"YEAR":1975,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-070","GENRE":"Classical","ARTIST":"Rodgers Hammerstein","ALBUM":"The Sound of Music","Pressing":null,"Matrix":null,"VALUE":15,"YEAR":1965,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-071","GENRE":"Classical","ARTIST":"Rubinstein","ALBUM":"Chopin: Nocturns Vol 1","Pressing":null,"Matrix":null,"VALUE":30,"YEAR":1968,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-072","GENRE":"Classical","ARTIST":"Rubinstein","ALBUM":"Chopin: Nocturns Vol 1: RCA Release","Pressing":null,"Matrix":null,"VALUE":35,"YEAR":1968,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-073","GENRE":"Classical","ARTIST":"Russian Orchestral Masterpieces","ALBUM":"Royal Philharmonic","Pressing":null,"Matrix":null,"VALUE":12,"YEAR":1972,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-074","GENRE":"Classical","ARTIST":"Various","ALBUM":"Big Western Movie Themes","Pressing":null,"Matrix":null,"VALUE":10,"YEAR":1969,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-075","GENRE":"Classical","ARTIST":"Various","ALBUM":"Wagner/Berlioz/Rossini/Beethoven : Chicago Symphony Orchestra","Pressing":null,"Matrix":null,"VALUE":18,"YEAR":1974,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-076","GENRE":"Classical","ARTIST":"Vivaldi","ALBUM":"Gloria : New Philharmonia Orchestra","Pressing":null,"Matrix":null,"VALUE":15,"YEAR":1977,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-077","GENRE":"Classical","ARTIST":"Vivaldi","ALBUM":"Four Seasons : Von Karajan : Berlin Philharmonic : Deutsche Grammophon","Pressing":null,"Matrix":null,"VALUE":25,"YEAR":1972,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-078","GENRE":"Classical","ARTIST":"Wagner","ALBUM":"Der Rin Des Nibelungen : Karl Bohm : Orchestra of the Bayreuth Festival","Pressing":null,"Matrix":null,"VALUE":35,"YEAR":1967,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"VALIDATE"},{"Ref":"AK-079","GENRE":"Classical","ARTIST":"Wagner","ALBUM":"The Golden Ring : Vienna Philharmonic : Gerog Solti : Decca","Pressing":null,"Matrix":null,"VALUE":45,"YEAR":1969,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"VALIDATE"},{"Ref":"AK-080","GENRE":"Classical","ARTIST":"Wagner","ALBUM":"Die Walkure : Von Karajan : Berliner Philharmonic : Deutsche Grammophon","Pressing":null,"Matrix":null,"VALUE":35,"YEAR":1967,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"VALIDATE"},{"Ref":"AK-081","GENRE":"Classical","ARTIST":"Wagner","ALBUM":"Highlights From Götterdämmerung: London Philharmonic","Pressing":null,"Matrix":null,"VALUE":20,"YEAR":1972,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-082","GENRE":"Classical","ARTIST":"Williams","ALBUM":"E.T  / Close Encounters / Star Wars : London Symphony Orchestra","Pressing":null,"Matrix":null,"VALUE":25,"YEAR":1982,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-083","GENRE":"Jazz","ARTIST":"Adam Makowicz","ALBUM":"Unit","Pressing":"SX 0963","Matrix":"S3X 963 A3 / S3X 963 B5","VALUE":35,"YEAR":1973,"YEAR BATCH":"1970's","Notes":"Original 1973 Polish Pressing — Polskie Nagrania Muza — Red Label — A3/B5 Variant","GRAIL":"P1","PRESS":1,"STAMP":2,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-084","GENRE":"Jazz","ARTIST":"Bill Evans Trio","ALBUM":"Walts for Debby","Pressing":"Craft Recordings 888072504844","Matrix":null,"VALUE":45,"YEAR":1957,"YEAR BATCH":"1950's","Notes":"Audiophile Pressing - Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-085","GENRE":"Jazz","ARTIST":"Bill Evans Trio","ALBUM":"The Complete Village Vanguard Recordings 1961","Pressing":"Riverside RIV-36005-01 - 2014","Matrix":null,"VALUE":175,"YEAR":null,"YEAR BATCH":null,"Notes":null,"GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-086","GENRE":"Jazz","ARTIST":"Buena Vista Social Club","ALBUM":"Buena Vista Social Club","Pressing":"World Circiut WC V050","Matrix":null,"VALUE":50,"YEAR":1996,"YEAR BATCH":"1990's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-087","GENRE":"Jazz","ARTIST":"Charles Mingus","ALBUM":"The Black Saint And The Sinner Lady","Pressing":"Ermitage VNL 22658","Matrix":null,"VALUE":30,"YEAR":1963,"YEAR BATCH":"1960's","Notes":"Reissue Italian Pressing - Impulse A-35 is the grail - Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-088","GENRE":"Jazz","ARTIST":"Charles Mingus","ALBUM":"Mingus Ah Um","Pressing":"Jazz Wax Records 2010","Matrix":null,"VALUE":25,"YEAR":1963,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-089","GENRE":"Jazz","ARTIST":"Cinematic Orchestra","ALBUM":"Every Day - 20th Anniversary Translucent Red","Pressing":"Ninja Tune - ZEN59XX","Matrix":null,"VALUE":75,"YEAR":null,"YEAR BATCH":null,"Notes":"Limited Colour Pressing ? Or Budget Issue ? - Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-090","GENRE":"Jazz","ARTIST":"Dave Brubek","ALBUM":"Time Out","Pressing":"DOL 75 HB","Matrix":null,"VALUE":30,"YEAR":1959,"YEAR BATCH":"1950's","Notes":"DOL Budget ReIssue - Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-091","GENRE":"Jazz","ARTIST":"Deanna Durbin","ALBUM":"Can't Help Singing - 16 Golden Memories","Pressing":"MFP 50559","Matrix":null,"VALUE":15,"YEAR":1982,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-092","GENRE":"Jazz","ARTIST":"Duke Ellington","ALBUM":"The Immortal Collectors Series - Volume 1","Pressing":"JG625","Matrix":null,"VALUE":15,"YEAR":1945,"YEAR BATCH":"1940's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-093","GENRE":"Jazz","ARTIST":"Duke Ellington","ALBUM":"The Transcription Years","Pressing":"TAX m-8037","Matrix":null,"VALUE":15,"YEAR":1945,"YEAR BATCH":"1940's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-094","GENRE":"Jazz","ARTIST":"Frank Sinatra","ALBUM":"Portrait: 40 Songs from the Life of a Man","Pressing":"reprise WEA K64039","Matrix":null,"VALUE":25,"YEAR":1977,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-095","GENRE":"Jazz","ARTIST":"Glen Miller","ALBUM":"The Original Recordings by Glenn Miller & His Orchestra","Pressing":"CDS 1040","Matrix":null,"VALUE":10,"YEAR":1962,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-096","GENRE":"Jazz","ARTIST":"Herbie Hancock","ALBUM":"Feets Don't Fail Me Now","Pressing":"S CBS 83491","Matrix":null,"VALUE":20,"YEAR":1979,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-097","GENRE":"Jazz","ARTIST":"Jimmy Witherspoon","ALBUM":"In Person Vol 23","Pressing":"VRL 3005","Matrix":null,"VALUE":20,"YEAR":1965,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-098","GENRE":"Jazz","ARTIST":"Joe Henderson","ALBUM":"Remembers: Ginger Rogers & Fred Astaire","Pressing":"MARBLE MAL 1124","Matrix":null,"VALUE":10,"YEAR":1959,"YEAR BATCH":"1950's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-099","GENRE":"Jazz","ARTIST":"John Coltrane","ALBUM":"Blue Train","Pressing":"Blue Note - UM-3771410","Matrix":null,"VALUE":45,"YEAR":1957,"YEAR BATCH":"1950's","Notes":"Iconic Jazz Pressing - Reissue","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-100","GENRE":"Jazz","ARTIST":"John Coltrane","ALBUM":"Giant Steps","Pressing":"Rhino / WEA - WA-20813659","Matrix":null,"VALUE":35,"YEAR":1957,"YEAR BATCH":"1950's","Notes":null,"GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-101","GENRE":"Jazz","ARTIST":"Johnny Hooges","ALBUM":"Jazz Spectrum - Vol 10","Pressing":"2356 011","Matrix":null,"VALUE":10,"YEAR":1971,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-102","GENRE":"Jazz","ARTIST":"Jozef Skrzek","ALBUM":"Orciec Chrzestny Dominika","Pressing":"SX 1967","Matrix":"SX 1967","VALUE":60,"YEAR":1980,"YEAR BATCH":"1980's","Notes":"Original Pressing - Collectible - Polish Jazz","GRAIL":"P1","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-103","GENRE":"Jazz","ARTIST":"Laboratorium Labora","ALBUM":"No 8","Pressing":"M-0013","Matrix":"M 0013 A-3 / M 0013 B-6","VALUE":45,"YEAR":1984,"YEAR BATCH":"1980's","Notes":"Original 1984 Polish First Pressing - Pronit - A3/B6 Variant","GRAIL":"P1","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":null,"SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-104","GENRE":"Jazz","ARTIST":"Louis Armstrong","ALBUM":"Louis Armstrong","Pressing":"SHM 639","Matrix":null,"VALUE":10,"YEAR":1969,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-105","GENRE":"Jazz","ARTIST":"Mahalia Jackson","ALBUM":"You'll Never Walk Alone","Pressing":"H.M. 594","Matrix":null,"VALUE":10,"YEAR":1968,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-106","GENRE":"Jazz","ARTIST":"Michal Urbaniak","ALBUM":"Urbaniak","Pressing":"SX 1837","Matrix":"S3X 1837 A-4 /B-4","VALUE":35,"YEAR":1977,"YEAR BATCH":"1970's","Notes":"1979 Polish Pressing - Pronit/Tonpress White Label - A4/B4 Variant","GRAIL":"P1","PRESS":1,"STAMP":2,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-107","GENRE":"Jazz","ARTIST":"Miles Davis","ALBUM":"Kind of Blue","Pressing":"DOL 725","Matrix":null,"VALUE":30,"YEAR":1959,"YEAR BATCH":"1950's","Notes":"Budget ReIssue :-( - Need Columbia 6-eye pressing","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-108","GENRE":"Jazz","ARTIST":"Nat King Cole","ALBUM":"Love Is The Thing","Pressing":"SLCT 6129","Matrix":null,"VALUE":15,"YEAR":1957,"YEAR BATCH":"1950's","Notes":null,"GRAIL":null,"PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-109","GENRE":"Jazz","ARTIST":"Norah Jones","ALBUM":"Come Away With me","Pressing":"Blue Note 2022 - B0034620","Matrix":null,"VALUE":45,"YEAR":null,"YEAR BATCH":null,"Notes":"Notable Anniversary Blue Note Pressing","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-110","GENRE":"Jazz","ARTIST":"Oscar Peterson","ALBUM":"Plays Jerome Kern","Pressing":"MFP 5212","Matrix":null,"VALUE":15,"YEAR":1960,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-111","GENRE":"Jazz","ARTIST":"Paul Robeson","ALBUM":"The Glorious Voice, Of","Pressing":"MFP 1095","Matrix":null,"VALUE":10,"YEAR":1966,"YEAR BATCH":"1960's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-112","GENRE":"Jazz","ARTIST":"Polish Jazz - Extra Ball","ALBUM":"Birthday","Pressing":"SX 1414","Matrix":"S3X 1414 A-2 / S3X 1414 B-3","VALUE":40,"YEAR":1976,"YEAR BATCH":"1970's","Notes":"Original 1976 Polish First Pressing — Muza — Polish Jazz Vol. 48 — A2/B3 Variant","GRAIL":"P1","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-113","GENRE":"Jazz","ARTIST":"Sara Vaughan & Billy Eckstine","ALBUM":"Various","Pressing":"Saga Records EROS 8098","Matrix":null,"VALUE":10,"YEAR":1957,"YEAR BATCH":"1950's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-114","GENRE":"Jazz","ARTIST":"SBB","ALBUM":"Pamięć","Pressing":"SX 1345","Matrix":"S3X 1345 A-2 / S3X 1345 B","VALUE":40,"YEAR":1976,"YEAR BATCH":"1970's","Notes":"1976 Polish First Pressing - Muza Red Label - A2/B Matrix Variant","GRAIL":"P1","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-115","GENRE":"Jazz","ARTIST":"Thomsz Stanko","ALBUM":"C.O.C.X","Pressing":"Pronil M-0011","Matrix":"First Press","VALUE":20,"YEAR":1985,"YEAR BATCH":"1980's","Notes":"Modern Release","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-116","GENRE":"Jazz","ARTIST":"Various","ALBUM":"20 Bluegrass Originals","Pressing":"Gusto GD-5028X","Matrix":null,"VALUE":10,"YEAR":1978,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-117","GENRE":"Jazz","ARTIST":"Various Vogue","ALBUM":"25 Géants Du Piano Jazz","Pressing":"DP 64","Matrix":null,"VALUE":10,"YEAR":1986,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-118","GENRE":"Pop","ARTIST":"Abba","ALBUM":"Greatest Hits","Pressing":"Epic EPC 69218","Matrix":null,"VALUE":20,"YEAR":1975,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":"2026-07-05","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-119","GENRE":"Pop","ARTIST":"Abba","ALBUM":"Arrival","Pressing":"Epic EPC 86018","Matrix":"EPC S 86018-2A-2 / EPC S 86018-5B-1","VALUE":40,"YEAR":1976,"YEAR BATCH":"1970's","Notes":"Original 1976 UK-Market Pressing — Netherlands Pressed — Very Early Variant","GRAIL":null,"PRESS":1,"STAMP":null,"Washed":"2026-07-05","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-120","GENRE":"Pop","ARTIST":"Al Stewart","ALBUM":"Year of the Cat","Pressing":"RCA RS 1082 / 1976","Matrix":"RS 1082 A 1E","VALUE":55,"YEAR":1976,"YEAR BATCH":"1970's","Notes":"Original Pressing - 1st Stamp - RCA Victor UK","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-06-28","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-121","GENRE":"Pop","ARTIST":"Al Stewart","ALBUM":"The Best Of","Pressing":"PL 70715","Matrix":null,"VALUE":15,"YEAR":1985,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-122","GENRE":"Pop","ARTIST":"Al Stewart","ALBUM":"Time Passages","Pressing":"PL 25173 - 1978","Matrix":null,"VALUE":25,"YEAR":1978,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-123","GENRE":"Pop","ARTIST":"Bee Gees","ALBUM":"Spirits Having Flown","Pressing":"RSO 2394 216 / Phonogram Singapore Malaysia / Polydor Hong Kong","Matrix":null,"VALUE":25,"YEAR":1979,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-124","GENRE":"Pop","ARTIST":"Bon Jovi","ALBUM":"Slippery When Wet","Pressing":"Vertigo VERH 38 - 1986","Matrix":"VERH 38 A/1 Triangle 420T","VALUE":30,"YEAR":1986,"YEAR BATCH":"1980's","Notes":"Original Pressing - 1st Stamp - PRT UK","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-06-28","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-125","GENRE":"Pop","ARTIST":"Carol King","ALBUM":"Tapestry","Pressing":"SP-77009 / SP-77017 - 2021 Pressing - PE34949","Matrix":null,"VALUE":35,"YEAR":null,"YEAR BATCH":null,"Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-126","GENRE":"Pop","ARTIST":"Cat Stevens","ALBUM":"Tea for the Tillerman","Pressing":"ILPS 9135","Matrix":"ILPS 9135 A-1","VALUE":130,"YEAR":1970,"YEAR BATCH":"1970's","Notes":"Original Pressing - 1st Stamp - Pink Label","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-06-28","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-127","GENRE":"Pop","ARTIST":"Cat Stevens","ALBUM":"Greatest Hits","Pressing":"ILPS 9310","Matrix":null,"VALUE":20,"YEAR":1975,"YEAR BATCH":"1970's","Notes":"Early Island Pressing","GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-128","GENRE":"Pop","ARTIST":"Chicago","ALBUM":"Chicago X","Pressing":"CBS 86010 1976","Matrix":null,"VALUE":25,"YEAR":1976,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-129","GENRE":"Pop","ARTIST":"Cindi Lauper","ALBUM":"She's So Unusual","Pressing":"PRT 25792 1983 CBS","Matrix":"PRT 25792 A1","VALUE":50,"YEAR":1983,"YEAR BATCH":"1980's","Notes":"Original Pressing - 1st Stamp - Phonogram UK","GRAIL":"P1","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":"VG","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-130","GENRE":"Pop","ARTIST":"Elton John","ALBUM":"Greatest Hits - Vol 2","Pressing":"DJH 20520 / 2SETB 7110 - DJM records 1977","Matrix":"2SETB 7110 B-14","VALUE":40,"YEAR":1977,"YEAR BATCH":"1970's","Notes":"Original DJM  Pressing - 14th Stamp","GRAIL":"P2","PRESS":1,"STAMP":14,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-131","GENRE":"Pop","ARTIST":"Elton John","ALBUM":"The Very Best Of","Pressing":"846 947-1 / 4228469471 / 199 Happenstance","Matrix":null,"VALUE":25,"YEAR":1990,"YEAR BATCH":"1990's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-132","GENRE":"Pop","ARTIST":"Fleetwood Mac","ALBUM":"Rumours","Pressing":"Warner WB56344 / BSK 3010","Matrix":"56344-A HL-3260-2 / 56344-B-11HLB1779-1-7","VALUE":55,"YEAR":1977,"YEAR BATCH":"1970's","Notes":"Solid Pressing - Not first run, but regarded","GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-133","GENRE":"Pop","ARTIST":"Fleetwood Mac","ALBUM":"Mystery to Me","Pressing":"MS 2158 / 31,652 RE1 - 1973","Matrix":"MS2158 31652RE-1  A  KENDUN / MS2158 31654RE-1 1B KENDUN","VALUE":100,"YEAR":1973,"YEAR BATCH":"1970's","Notes":"Original 1973 US Pressing — First-State “Good Things” Cover — KENDUN RE-1 Mastering","GRAIL":"P0","PRESS":1,"STAMP":null,"Washed":"2026-07-05","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-134","GENRE":"Pop","ARTIST":"Fleetwood Mac","ALBUM":"Tusk","Pressing":"K66088 / 2HS 3350 / Garrod/Lofthouse 1979 UK Warner","Matrix":"W5 A1 Capitol / W3KD B1 Strawberry / W4 C1 Strawberry / W4 D Capitol + 2HS-4-3350 EU F5","VALUE":110,"YEAR":1979,"YEAR BATCH":"1970's","Notes":"Very Early Pressing - Likely First Pressing","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"NM","PRESSING":"Checked"},{"Ref":"AK-135","GENRE":"Pop","ARTIST":"Frank Sinatra","ALBUM":"Twenty Golden Greats","Pressing":"EMTV10 / 062-85 047 / EMI UK","Matrix":null,"VALUE":15,"YEAR":1978,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-136","GENRE":"Pop","ARTIST":"Genesis","ALBUM":"The Lamb Lies Down on Broadway","Pressing":"9299 258 - Famous Charisma Label - 1974","Matrix":"AA 9299 257 2Y 1 670","VALUE":180,"YEAR":1974,"YEAR BATCH":"1970's","Notes":"Original Pressing - High Value","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-137","GENRE":"Pop","ARTIST":"Genesis","ALBUM":"Duke","Pressing":"Charisma - CBR101 - 1980","Matrix":"CBR 101 A // 4 ET","VALUE":55,"YEAR":1980,"YEAR BATCH":"1980's","Notes":"Original Pressing - 4th Stamp - Highly Regarded Eric Taylor Engineer","GRAIL":"P1","PRESS":1,"STAMP":4,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-138","GENRE":"Pop","ARTIST":"George Benson","ALBUM":"In Flight","Pressing":"BSK 2985","Matrix":null,"VALUE":25,"YEAR":1977,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-139","GENRE":"Pop","ARTIST":"George Michael","ALBUM":"Faith","Pressing":"Epic 460000 / 1987 / 099746000011","Matrix":"460000-1 A7","VALUE":75,"YEAR":1987,"YEAR BATCH":"1980's","Notes":"Original Pressing - 7th Stamp - 1987 Pressing","GRAIL":"P0","PRESS":1,"STAMP":7,"Washed":"2026-07-05","RECORD":"VG","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-140","GENRE":"Pop","ARTIST":"George Michael","ALBUM":"Older","Pressing":"2021 Sony UK Pressing 2 Disc","Matrix":null,"VALUE":55,"YEAR":1996,"YEAR BATCH":"1990's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-141","GENRE":"Pop","ARTIST":"George Michael","ALBUM":"Careless Whisper Extended Mix","Pressing":"TA4603 Epic 1984","Matrix":"TA 4603 A3","VALUE":35,"YEAR":null,"YEAR BATCH":null,"Notes":"Original Pressing - 3rd Stamp - Disco Mix","GRAIL":"P1","PRESS":1,"STAMP":3,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-142","GENRE":"Pop","ARTIST":"Gilbert O'Sullivan","ALBUM":"A Stranger in my own Back Yard","Pressing":"MAM-SS 506 / 1974","Matrix":"XZAL-13280.P-1W","VALUE":50,"YEAR":1974,"YEAR BATCH":"1970's","Notes":"Original Pressing - 1st Stamp - Decca London - Walter Hemmings","GRAIL":"P2","PRESS":1,"STAMP":1,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-143","GENRE":"Pop","ARTIST":"Gilbert O'Sullivan","ALBUM":"The Very Best Of II","Pressing":"SHM 3156","Matrix":null,"VALUE":10,"YEAR":1995,"YEAR BATCH":"1990's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-144","GENRE":"Pop","ARTIST":"Gilbert O'Sullivan","ALBUM":"I'm a writer, not a fighter","Pressing":"MAM-SS 505","Matrix":null,"VALUE":15,"YEAR":1973,"YEAR BATCH":"1970's","Notes":"Wrong Record in the Sleeve","GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-145","GENRE":"Pop","ARTIST":"Ike & Tina Turner","ALBUM":"The Collection","Pressing":"CCSLP 170 / 5 013428 031704","Matrix":"CCSLP 170 B2","VALUE":20,"YEAR":1974,"YEAR BATCH":"1970's","Notes":"Original Pressing - 2nd Stamp - Castle Communication Compilation","GRAIL":"P2","PRESS":1,"STAMP":2,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-146","GENRE":"Pop","ARTIST":"Johnny Cash","ALBUM":"Live at San Quentin","Pressing":"CBS S63629 / CS 9827 / 1969","Matrix":"CS 63629 B1 / S 63629 A4","VALUE":35,"YEAR":1969,"YEAR BATCH":"1960's","Notes":"Original Pressing - SideA 4th Stamp - SideB 1st Stamp","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":"VG","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-147","GENRE":"Pop","ARTIST":"Judy Garland","ALBUM":"The Hits Of","Pressing":"MFP 50348","Matrix":null,"VALUE":10,"YEAR":1981,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-148","GENRE":"Pop","ARTIST":"Madonna","ALBUM":"True Blue","Pressing":"925 442-1 / WX54 / SIRE / 7599-25442-1","Matrix":"X54 A/2 Triangle 420V CUT 2","VALUE":45,"YEAR":1986,"YEAR BATCH":"1980's","Notes":"Original Pressing - 2nd Stamp - 2nd Cut - Phonogram UK","GRAIL":"P1","PRESS":1,"STAMP":2,"Washed":"2026-07-05","RECORD":"VG","SLEEVE":"VG","PRESSING":"Checked"},{"Ref":"AK-149","GENRE":"Pop","ARTIST":"Madonna","ALBUM":"Like a Prayer","Pressing":"WX239 / 7599-25844-1 / SIRE","Matrix":"R/S Alsdorf 925844-1-A2","VALUE":50,"YEAR":1989,"YEAR BATCH":"1980's","Notes":"Original Pressing - 2nd Stamp - Alsdorf Germany - Very Early Pressing","GRAIL":"P1","PRESS":1,"STAMP":2,"Washed":"2026-07-05","RECORD":"VG","SLEEVE":"VG","PRESSING":"Checked"},{"Ref":"AK-150","GENRE":"Pop","ARTIST":"Motown","ALBUM":"Chartbusters Vol 6","Pressing":"STML 11191","Matrix":null,"VALUE":20,"YEAR":1971,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-151","GENRE":"Pop","ARTIST":"Paul Simon","ALBUM":"Graceland","Pressing":"WX52 / UK / 7599-25447-1","Matrix":"R/G Alsdorf 9254-T-1-A2 / STERLING SOUND","VALUE":60,"YEAR":1986,"YEAR BATCH":"1980's","Notes":"Original Pressing - 2nd Stamp - Germany - Sterling Sound Lacquer Plate","GRAIL":"P0","PRESS":1,"STAMP":2,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-152","GENRE":"Pop","ARTIST":"Paul Simon","ALBUM":"You Can Call Me Al - Single","Pressing":"W8667T / 920 536-0","Matrix":"W8667T A1 Triangle 42V 1/1","VALUE":35,"YEAR":1986,"YEAR BATCH":"1980's","Notes":"Original Pressing - 1st Stamp - Phonogram Pressing Plant","GRAIL":"P2","PRESS":1,"STAMP":1,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-153","GENRE":"Pop","ARTIST":"Phil Collins","ALBUM":"Face Value","Pressing":"V2185","Matrix":"V2185 1U-1","VALUE":100,"YEAR":1981,"YEAR BATCH":"1980's","Notes":"Original Pressing - 1st Stamp - OG Townhouse Cut","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-06-28","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-154","GENRE":"Pop","ARTIST":"Prince","ALBUM":"Purple Rain","Pressing":"925 110 / Warner","Matrix":"925 110-A","VALUE":55,"YEAR":1984,"YEAR BATCH":"1980's","Notes":"Original Pressing  - 1st Stamp - Warner Germany","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-155","GENRE":"Pop","ARTIST":"Procul Harum","ALBUM":"A Whiter Shade of Pale / Salty Dog","Pressing":"2634 004 - Cube Records- German Print","Matrix":"WD 2338 007 S1","VALUE":40,"YEAR":1967,"YEAR BATCH":"1960's","Notes":"Original Pressing of a Double Back Compilation, not original albums.","GRAIL":"P2","PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-156","GENRE":"Pop","ARTIST":"Simon & Garfunkle","ALBUM":"Bridge over Troubled Water","Pressing":"CBS 63699","Matrix":"SHPS 63699 A2","VALUE":45,"YEAR":1970,"YEAR BATCH":"1970's","Notes":"Original Pressing  - 2nd Stamp","GRAIL":"P1","PRESS":1,"STAMP":2,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-157","GENRE":"Pop","ARTIST":"Simple Minds","ALBUM":"Once Upon a Time","Pressing":"SP 5092 / Virgin / 7502-15092-1","Matrix":null,"VALUE":25,"YEAR":1985,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-158","GENRE":"Pop","ARTIST":"Simple Minds","ALBUM":"Once Upon a Time / 2nd Copy","Pressing":"SP 5092 / Virgin / 0129810236410","Matrix":null,"VALUE":25,"YEAR":null,"YEAR BATCH":null,"Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-159","GENRE":"Pop","ARTIST":"Sinead O'Connor","ALBUM":"The Lion & The Cobra","Pressing":"Ensign / Chrysalis - CHEN 7 / 1987","Matrix":"CHEN 7 A3","VALUE":75,"YEAR":1987,"YEAR BATCH":"1980's","Notes":"Original Pressing - 3rd Stamp - 1987","GRAIL":"P0","PRESS":1,"STAMP":3,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-160","GENRE":"Pop","ARTIST":"Sonny & Cher","ALBUM":"Live","Pressing":"KS 3654","Matrix":null,"VALUE":20,"YEAR":1971,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-161","GENRE":"Pop","ARTIST":"Stevie Wonder","ALBUM":"Songs in the Key of Life","Pressing":"Tamala Motown - STML 60021 / TMSP 6002 / India","Matrix":null,"VALUE":100,"YEAR":1976,"YEAR BATCH":"1970's","Notes":"Original Pressing - India - Rare- Highly Regarded - Collector Niche","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-162","GENRE":"Pop","ARTIST":"Stevie Wonder","ALBUM":"Hotter than July","Pressing":"OC 064-61 121 / STMA 8035 / 1980 / EMI","Matrix":null,"VALUE":30,"YEAR":1980,"YEAR BATCH":"1980's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-163","GENRE":"Pop","ARTIST":"The Beach Boys","ALBUM":"Pet Sounds","Pressing":"2016 - ST 2458 - Capitol / High Fidelity - 00602547822291","Matrix":null,"VALUE":40,"YEAR":1966,"YEAR BATCH":"1960's","Notes":"Audiophile Pressing - Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-164","GENRE":"Pop","ARTIST":"The Beatles","ALBUM":"1967-1970 - Blue","Pressing":"EMI 172-05 309/10 - Electrola GMBH","Matrix":null,"VALUE":55,"YEAR":1973,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-165","GENRE":"Pop","ARTIST":"The Beatles","ALBUM":"St Peppers","Pressing":"Parlophone PCS 7027","Matrix":"S-YEX 637-1","VALUE":90,"YEAR":1967,"YEAR BATCH":"1960's","Notes":"Original 1967 Pressing - Dutch","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-06-28","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-166","GENRE":"Pop","ARTIST":"The Eagles","ALBUM":"Hotel California","Pressing":"K 53051 / 7E-1084 - Germany - WEA Music","Matrix":"K.S 3051 A / STRAWBERRY / GERRY O","VALUE":75,"YEAR":1977,"YEAR BATCH":"1970's","Notes":"1st UK Pressing - Strawberry Studios Gerry O'Connell","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-167","GENRE":"Pop","ARTIST":"The Mountain Goats","ALBUM":"Get Lonely","Pressing":null,"Matrix":null,"VALUE":40,"YEAR":2006,"YEAR BATCH":"2000's","Notes":"Modern Release","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-168","GENRE":"Pop","ARTIST":"The Temptations","ALBUM":"House Party","Pressing":"G6-97381","Matrix":null,"VALUE":25,"YEAR":1975,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Check Pressing"},{"Ref":"AK-169","GENRE":"Pop","ARTIST":"Top Gun","ALBUM":"OST","Pressing":"Columbia - C 40323 / AL 40323 / 1986 CBS / 7464-40323-1","Matrix":null,"VALUE":30,"YEAR":1986,"YEAR BATCH":"1980's","Notes":"Original Pressing - 5th Stamp - 1987 US","GRAIL":"P1","PRESS":1,"STAMP":5,"Washed":"2026-07-05","RECORD":"VG","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-170","GENRE":"Pop","ARTIST":"Tori Amos","ALBUM":"Little Earthquakes","Pressing":"Rhino / Atlantic / R1 82358 / 081227968304","Matrix":null,"VALUE":45,"YEAR":1992,"YEAR BATCH":"1990's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-171","GENRE":"Pop","ARTIST":"Tracy Chapman","ALBUM":"Tracy Chapman","Pressing":"Elektra R1 60774 Rhino 603497832613 Germany","Matrix":null,"VALUE":50,"YEAR":null,"YEAR BATCH":null,"Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-172","GENRE":"Pop","ARTIST":"VARIOUS","ALBUM":"Puttin On The Style - Hits of the 50's","Pressing":"MFP 50073","Matrix":null,"VALUE":10,"YEAR":1973,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-173","GENRE":"Rock","ARTIST":"Bruce Springsteen","ALBUM":"Born in the USA","Pressing":"CBS 86304 CB311 / 01-086304-20","Matrix":"PAL - 38653-INT / 01-86304-4A-1 / MASTERDISK","VALUE":45,"YEAR":1984,"YEAR BATCH":"1980's","Notes":"Dutch First Pressing / First Issue — MASTERDISK — 4A/3B Matrix Variant — Pink/White Hype Sticker — Complete Inserts","GRAIL":"P0","PRESS":1,"STAMP":4,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-174","GENRE":"Rock","ARTIST":"Creedence Clearwater Revival","ALBUM":"Chronicle","Pressing":"Fantasy - CCR-2","Matrix":"T1 CCR2A-1 / T1 CCR2B-1 / T1 CCR2C-1 / T1 CCR2D-2","VALUE":75,"YEAR":1976,"YEAR BATCH":"1970's","Notes":"Original Pressing - 1st Stamp 3 sides, 2nd stamp 1 side - Teldec German Pressing","GRAIL":"P1","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-175","GENRE":"Rock","ARTIST":"Def Leppard","ALBUM":"Hysteria","Pressing":"Vertigo 824 499-1","Matrix":null,"VALUE":55,"YEAR":1987,"YEAR BATCH":"1980's","Notes":"Original Pressing - 5th Stamp - 1987 UK Vertigo - Periphon Plant","GRAIL":"P0","PRESS":1,"STAMP":5,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-176","GENRE":"Rock","ARTIST":"Dire Straits","ALBUM":"Brothers in Arms","Pressing":"Phonogram - 830 675-1","Matrix":"824 499-1 A/B","VALUE":60,"YEAR":1985,"YEAR BATCH":"1980's","Notes":"Original Pressing - European Version","GRAIL":"P0","PRESS":1,"STAMP":null,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-177","GENRE":"Rock","ARTIST":"Guns N Roses","ALBUM":"Appetite for Destruction","Pressing":"Geffen Records 00720642414811","Matrix":null,"VALUE":40,"YEAR":1987,"YEAR BATCH":"1980's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-178","GENRE":"Rock","ARTIST":"Iron Maiden","ALBUM":"Powerslave","Pressing":"40th Anniversary Zoetrope Picture Disc","Matrix":null,"VALUE":85,"YEAR":1984,"YEAR BATCH":"1980's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-179","GENRE":"Rock","ARTIST":"Jimmy Hendrix","ALBUM":"The Story Of","Pressing":"Polydor 2664 379","Matrix":null,"VALUE":30,"YEAR":1978,"YEAR BATCH":"1970's","Notes":null,"GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":null},{"Ref":"AK-180","GENRE":"Rock","ARTIST":"John Mayall","ALBUM":"The Collectior Series","Pressing":"CCSLP 137","Matrix":"CCSLP 137-A Orlake Prim 2T","VALUE":35,"YEAR":1986,"YEAR BATCH":"1980's","Notes":"2nd Pressing - Castle Communications - Orlake Plant -","GRAIL":"P2","PRESS":2,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-181","GENRE":"Rock","ARTIST":"Led Zeppelin","ALBUM":"II","Pressing":"Atlantic 40 037 SD 8236","Matrix":"T3 Alsdorf 40037 B3","VALUE":60,"YEAR":1969,"YEAR BATCH":"1960's","Notes":"Late70's repressing","GRAIL":"P2","PRESS":null,"STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-182","GENRE":"Rock","ARTIST":"Led Zeppelin","ALBUM":"Physical Graffiti - 40th Anniversary 180 GM Vinyl - 2 Disc","Pressing":"Atlantic - 8122-79657-8","Matrix":null,"VALUE":65,"YEAR":1975,"YEAR BATCH":"1970's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-183","GENRE":"Rock","ARTIST":"Metallica","ALBUM":"Ride the Lightning","Pressing":"BLACKEND BLCKND004R","Matrix":null,"VALUE":45,"YEAR":1984,"YEAR BATCH":"1980's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-184","GENRE":"Rock","ARTIST":"Metallica","ALBUM":"Master of Puppets","Pressing":"BLCKND005R / 00602557382594","Matrix":null,"VALUE":45,"YEAR":1986,"YEAR BATCH":"1980's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-185","GENRE":"Rock","ARTIST":"Pearl Jam","ALBUM":"Ten","Pressing":"Epic 88985376871","Matrix":null,"VALUE":40,"YEAR":1991,"YEAR BATCH":"1990's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-186","GENRE":"Rock","ARTIST":"Pink Floyd","ALBUM":"Relics","Pressing":"EMI C048-80 740","Matrix":"50740A-2 / 50740B-3","VALUE":50,"YEAR":1971,"YEAR BATCH":"1970's","Notes":"1972 German Emidisc Original Issue - A2/B3 Variant  Harvest Germany Cologne Plant","GRAIL":"P2","PRESS":1,"STAMP":2,"Washed":"2026-07-05","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-187","GENRE":"Rock","ARTIST":"Pink Floyd","ALBUM":"The Wall","Pressing":"EMI 7243 8 59858 (8 59859 1","Matrix":"EMD 1111 A-01-01-1, B-01-01-1, C-01-01-1, C-01-01-1","VALUE":150,"YEAR":1979,"YEAR BATCH":"1970's","Notes":"1997 RARE UK Reissue — EMI/Harvest ’97 Vinyl Collection — EMD 1111 A/B/C/D First Matrix Set — Back Catalogue Insert","GRAIL":"P0","PRESS":1997,"STAMP":null,"Washed":"2026-07-05","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-188","GENRE":"Rock","ARTIST":"Pink Floyd","ALBUM":"Animals","Pressing":"EMI SHVL 815","Matrix":"SHVL 815 A-2U O \"OHM\" / SHVL 815 B-2U","VALUE":150,"YEAR":1977,"YEAR BATCH":"1970's","Notes":"complete 1977 UK first issue package - A2U - Utopia Cutting Room","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-07-05","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-189","GENRE":"Rock","ARTIST":"Pink Floyd","ALBUM":"Wish you were here","Pressing":"EMI SHVL 814","Matrix":"SHVL 814 A-6 HTM / SHVL 814 B-14 HTM","VALUE":90,"YEAR":1975,"YEAR BATCH":"1970's","Notes":"1976 UK Pressing — Harvest SHVL 814 — HTM Cut — A6/B14 Variant","GRAIL":"P2","PRESS":2,"STAMP":1,"Washed":"2026-07-05","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-190","GENRE":"Rock","ARTIST":"Pink Floyd","ALBUM":"Dark Side of the Moon","Pressing":"EMI Harvest SHVL 804","Matrix":"HTM SHVL 804 A9 / HTM SHVL 804 B-8","VALUE":80,"YEAR":1973,"YEAR BATCH":"1970's","Notes":"1977 UK 5th Pressing — Harvest - EMI — HTM Cut — A9/B8 Matrix Variant","GRAIL":"P2","PRESS":5,"STAMP":1,"Washed":"2026-07-05","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-191","GENRE":"Rock","ARTIST":"Red Hot Chili Peppers","ALBUM":"Blood Sugar Sex Magik","Pressing":"Warner 093624954163","Matrix":null,"VALUE":55,"YEAR":1991,"YEAR BATCH":"1990's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-192","GENRE":"Rock","ARTIST":"Rolling Stones","ALBUM":"Through the past Darkly","Pressing":"Nova 6.22 156","Matrix":"XXXXXXXXXXXXX / 6.22156-00-1 / Manufactured in Germany /","VALUE":25,"YEAR":1969,"YEAR BATCH":"1960's","Notes":"German Nova/TELDEC reissue — yellow/green LC 3311 label — old Decca matrix crossed out","GRAIL":null,"PRESS":"ERA","STAMP":null,"Washed":"2026-07-05","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-193","GENRE":"Rock","ARTIST":"Stone Temple Pilots","ALBUM":"Core","Pressing":"Atlantic RCV1 82428","Matrix":null,"VALUE":45,"YEAR":1992,"YEAR BATCH":"1990's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-194","GENRE":"Rock","ARTIST":"The Doors","ALBUM":"The Doors","Pressing":"Elektra 8122-79865-0","Matrix":null,"VALUE":40,"YEAR":1967,"YEAR BATCH":"1960's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-195","GENRE":"Rock","ARTIST":"The Pixies","ALBUM":"Doolittle","Pressing":"CAD 905","Matrix":null,"VALUE":40,"YEAR":null,"YEAR BATCH":null,"Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-196","GENRE":"Rock","ARTIST":"The Police","ALBUM":"Reggata de Blanc","Pressing":"A&M AMLH 64792","Matrix":"AMLH 64792 B2","VALUE":40,"YEAR":1979,"YEAR BATCH":"1970's","Notes":"Original Pressing - 2nd Stamp - 1979 UK A&M","GRAIL":"P1","PRESS":1,"STAMP":2,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-197","GENRE":"Rock","ARTIST":"The Police","ALBUM":"Ghosts in the Machine","Pressing":"A&M SP-3730","Matrix":"EDP (in an oval) M1 SF 1SM20 SPO3730  A EUR 2 Sterling TJ","VALUE":45,"YEAR":1981,"YEAR BATCH":"1980's","Notes":"Original 1981 US Pressing — Sterling Sound Ted Jensen Cut — Europadisk EUR 2 A/B Variant","GRAIL":"P1","PRESS":1,"STAMP":2,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-198","GENRE":"Rock","ARTIST":"The Police","ALBUM":"Synchronicity","Pressing":"AMLX 63735","Matrix":"63735-A-INT-4  MASTERDISK Robert Ludwig \"Triangle\"","VALUE":50,"YEAR":1983,"YEAR BATCH":"1980's","Notes":"Original Pressing - 1st Stamp - UK Press - Bob Ludwig","GRAIL":"P0","PRESS":1,"STAMP":1,"Washed":"2026-06-28","RECORD":null,"SLEEVE":null,"PRESSING":"Checked"},{"Ref":"AK-199","GENRE":"Rock","ARTIST":"U2","ALBUM":"The Joshua Tree","Pressing":"Island - U26","Matrix":"U2 6 A-4U-1-2","VALUE":75,"YEAR":1987,"YEAR BATCH":"1980's","Notes":"Original pressing - 2nd Stamp - 1987","GRAIL":"P0","PRESS":1,"STAMP":2,"Washed":"2026-07-05","RECORD":"VG+","SLEEVE":"VG+","PRESSING":"Checked"},{"Ref":"AK-200","GENRE":"Rock","ARTIST":"Wolf Alice","ALBUM":"My Love is Cool","Pressing":"Dirty Hit - DHooo88","Matrix":null,"VALUE":45,"YEAR":2015,"YEAR BATCH":"2010's","Notes":"Modern-ReRelease","GRAIL":null,"PRESS":"M","STAMP":null,"Washed":null,"RECORD":null,"SLEEVE":null,"PRESSING":"Checked"}];
+
+/* ===== covers: pre-matched defaults embedded below (191/200; the other 9 keep
+   placeholder sleeves), loaded remotely with lazy loading and placeholder
+   fallback on error. A cover fixed on the tablet is saved as a local override
+   and wins over these defaults everywhere. ===== */
+var COVER_URLS = {
+  "AK-001": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/5b/33/92/5b339262-9033-5152-72e3-89f66df52eeb/5099908455055.jpg/600x600bb.jpg", "AK-002": "https://cdn-images.dzcdn.net/images/cover/ec4d078f0296f374daa70ba870fd7282/1000x1000-000000-80-0-0.jpg", "AK-003": "https://cdn-images.dzcdn.net/images/cover/c3c2e2a739ed501d01791b16a3fd9ad3/1000x1000-000000-80-0-0.jpg", "AK-004": "https://cdn-images.dzcdn.net/images/cover/4ca5f60e46ddb9b147a585cbe823977c/1000x1000-000000-80-0-0.jpg",
+  "AK-005": "https://cdn-images.dzcdn.net/images/cover/5a7986a149f65856753186de43ae58c1/1000x1000-000000-80-0-0.jpg", "AK-006": "https://cdn-images.dzcdn.net/images/cover/c4ae667b0e909274ee408dd0712e6ae2/1000x1000-000000-80-0-0.jpg", "AK-007": "https://cdn-images.dzcdn.net/images/cover/a751b738d90e83cf5e6ecde5fda4d998/1000x1000-000000-80-0-0.jpg", "AK-008": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/0a/37/41/0a374169-8870-0e09-16a4-ebee4b458903/0094637507353.jpg/600x600bb.jpg",
+  "AK-009": "https://cdn-images.dzcdn.net/images/cover/646d3a59db02bd29cd97a80937271091/1000x1000-000000-80-0-0.jpg", "AK-010": "https://cdn-images.dzcdn.net/images/cover/473d5f8ec6e42973cd5e7164f30c4f8d/1000x1000-000000-80-0-0.jpg", "AK-011": "https://cdn-images.dzcdn.net/images/cover/a93d16d5fd2f231bcdb480f8fd72ac5b/1000x1000-000000-80-0-0.jpg", "AK-012": "https://cdn-images.dzcdn.net/images/cover/a672306a59f2c2bd43993629efc0697c/1000x1000-000000-80-0-0.jpg",
+  "AK-013": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a8/96/19/a8961914-9909-0cac-4817-87dd33389ae9/886445593907.jpg/600x600bb.jpg", "AK-014": "https://cdn-images.dzcdn.net/images/cover/4f845ca80b568a21125b7b57c899b9e8/1000x1000-000000-80-0-0.jpg", "AK-015": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/8a/e4/20/8ae4203d-beb1-bcb8-3746-c36af1683bb6/5060366780102_cover.tif/600x600bb.jpg", "AK-016": "https://cdn-images.dzcdn.net/images/cover/0a173735439b7697209c97b687f7e625/1000x1000-000000-80-0-0.jpg",
+  "AK-017": "https://cdn-images.dzcdn.net/images/cover/cc8f5b018afc27139fb4f24ca6488efd/1000x1000-000000-80-0-0.jpg", "AK-018": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/4e/1b/834e1b5a-6394-e25c-ffeb-a50786fb4fb1/4099964277234.jpg/600x600bb.jpg", "AK-019": "https://cdn-images.dzcdn.net/images/cover/95c5cb28d65d5df25cdadaf309c39f29/1000x1000-000000-80-0-0.jpg", "AK-020": "https://cdn-images.dzcdn.net/images/cover/4befb7d745bbd0e4bd772dc178860593/1000x1000-000000-80-0-0.jpg",
+  "AK-021": "https://cdn-images.dzcdn.net/images/cover/ca4f0002ed96c2827401f89386e6aa60/1000x1000-000000-80-0-0.jpg", "AK-022": "https://cdn-images.dzcdn.net/images/cover/721861230cf6ec7596a360fdc8fba02a/1000x1000-000000-80-0-0.jpg", "AK-023": "https://cdn-images.dzcdn.net/images/cover/9f866f0754949dd69a7448cc04a67a5e/1000x1000-000000-80-0-0.jpg", "AK-024": "https://cdn-images.dzcdn.net/images/cover/85abbdc3ed4a7b94ace97f868fe70f63/1000x1000-000000-80-0-0.jpg",
+  "AK-025": "https://cdn-images.dzcdn.net/images/cover/9f7d8fcf5217745f209f70d49dbd0839/1000x1000-000000-80-0-0.jpg", "AK-026": "https://cdn-images.dzcdn.net/images/cover/514474c2a3d48cd629f956d1d4f9f9e7/1000x1000-000000-80-0-0.jpg", "AK-027": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/f7/58/da/f758dab1-7965-c2f9-d401-f85b5d0c11a2/05099952256752.jpg/600x600bb.jpg", "AK-028": "https://cdn-images.dzcdn.net/images/cover/5942b88996f33c82790023d5d99395d3/1000x1000-000000-80-0-0.jpg",
+  "AK-029": "https://cdn-images.dzcdn.net/images/cover/9a18112ae1859f772245bdf8e87798d2/1000x1000-000000-80-0-0.jpg", "AK-030": "https://cdn-images.dzcdn.net/images/cover/e5925065cdb1cefbc3bd75af4a1f1801/1000x1000-000000-80-0-0.jpg", "AK-031": "https://cdn-images.dzcdn.net/images/cover/f70e43120895a011a5c3b314811675c2/1000x1000-000000-80-0-0.jpg", "AK-032": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/f7/34/fd/f734fd6c-aeca-8052-825c-706d1c665a8b/190296941856.jpg/600x600bb.jpg",
+  "AK-033": "https://cdn-images.dzcdn.net/images/cover/954613a2803ee345575db603e508898d/1000x1000-000000-80-0-0.jpg", "AK-034": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/78/6c/f2/786cf29d-faa9-1294-5605-a8826197d86f/652637261455.png/600x600bb.jpg", "AK-035": "https://cdn-images.dzcdn.net/images/cover/0e181e5ede7099237ede7d03dc0420ab/1000x1000-000000-80-0-0.jpg", "AK-036": "https://cdn-images.dzcdn.net/images/cover/1d82bb2399cbffa8dc72b9c6b1363726/1000x1000-000000-80-0-0.jpg",
+  "AK-037": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6b/e5/e1/6be5e14d-b2cd-b4db-7101-0471beae0d70/00028941544223.rgb.jpg/600x600bb.jpg", "AK-039": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8e/60/5b/8e605bd8-e553-c6d8-9154-b835096825d4/00028942725126.rgb.jpg/600x600bb.jpg", "AK-040": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/ad/72/aa/ad72aaff-a812-97bd-6b1c-b3ce11a05e6b/00028947963042.rgb.jpg/600x600bb.jpg", "AK-041": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/85/8e/a5/858ea56f-eb92-8eab-9408-95a9ba65e3b6/V4HttpAssetRepositoryClient-ticket.kqhlzvjl.jpg-3350920007740880322.jpg/600x600bb.jpg",
+  "AK-042": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c2/e5/39/c2e539d6-469e-8438-ea0f-83c3bc2ce877/4035719002386.png/600x600bb.jpg", "AK-043": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/40/e5/f3/40e5f3c0-1924-08a0-1b58-1faa0f901866/12UMGIM52464.rgb.jpg/600x600bb.jpg", "AK-044": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/88/dc/2c/88dc2cdd-8e0c-2503-e5b6-ee7d9da82d76/15UMGIM06356.rgb.jpg/600x600bb.jpg", "AK-045": "https://is1-ssl.mzstatic.com/image/thumb/Music20/v4/fd/8a/45/fd8a45db-be74-e513-4596-3e552543c8c8/0760623195360_1448.jpg/600x600bb.jpg",
+  "AK-046": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/ad/72/aa/ad72aaff-a812-97bd-6b1c-b3ce11a05e6b/00028947963042.rgb.jpg/600x600bb.jpg", "AK-047": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/94/58/f2/9458f2e8-ea9d-b384-6a52-6d976d5ebc9c/00028943900423.rgb.jpg/600x600bb.jpg", "AK-048": "https://cdn-images.dzcdn.net/images/cover/40021f81b12f2c4e7bc0cd11a7843130/1000x1000-000000-80-0-0.jpg", "AK-049": "https://cdn-images.dzcdn.net/images/cover/fc85287263450143530bee3d6d92fed0/1000x1000-000000-80-0-0.jpg",
+  "AK-050": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/26/07/fb/2607fbcd-7a9e-2b50-1fdc-3cacb0abfac0/5026854181813.jpg/600x600bb.jpg", "AK-051": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d3/5c/a7/d35ca710-8606-ce18-f0b2-acf826276fa2/23UMGIM97044.rgb.jpg/600x600bb.jpg", "AK-052": "https://cdn-images.dzcdn.net/images/cover/315ac4e226c5931b7d98c6193eb1424f/1000x1000-000000-80-0-0.jpg", "AK-053": "https://cdn-images.dzcdn.net/images/cover/ac71983ce2f66a0b76be1adaee8698d2/1000x1000-000000-80-0-0.jpg",
+  "AK-054": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bb/b2/19/bbb219ce-35f4-b2b1-19b8-9a8be58d4bab/5905683648196.jpg/600x600bb.jpg", "AK-055": "https://cdn-images.dzcdn.net/images/cover/57f812f0329f0e5f73177ac0aff7e749/1000x1000-000000-80-0-0.jpg", "AK-056": "https://cdn-images.dzcdn.net/images/cover/57f812f0329f0e5f73177ac0aff7e749/1000x1000-000000-80-0-0.jpg", "AK-057": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/4c/d5/0c/4cd50c4c-e8d4-bf9e-bd23-98716d049d32/0713746701024.jpg/600x600bb.jpg",
+  "AK-058": "https://cdn-images.dzcdn.net/images/cover/bd9aba30f50c5d25a1ccbb2c437c3212/1000x1000-000000-80-0-0.jpg", "AK-059": "https://cdn-images.dzcdn.net/images/cover/bd9aba30f50c5d25a1ccbb2c437c3212/1000x1000-000000-80-0-0.jpg", "AK-060": "https://cdn-images.dzcdn.net/images/cover/bd9aba30f50c5d25a1ccbb2c437c3212/1000x1000-000000-80-0-0.jpg", "AK-061": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/e2/82/f4/e282f4b6-d582-59d8-0809-5dc57ca4519c/0822231102960.png/600x600bb.jpg",
+  "AK-062": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/bb/20/ac/bb20ac15-2a1e-8b33-35af-d0a390e7bdbf/077776401553.jpg/600x600bb.jpg", "AK-063": "https://cdn-images.dzcdn.net/images/cover/b0eee65823ff79e273869d5b93405da8/1000x1000-000000-80-0-0.jpg", "AK-064": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/79/fc/e2/79fce2fd-7963-85c0-8909-a0ab375df35d/5059460081345.jpg/600x600bb.jpg", "AK-065": "https://cdn-images.dzcdn.net/images/cover/d3bb3cb0f528868961888d82ac824c41/1000x1000-000000-80-0-0.jpg",
+  "AK-066": "https://cdn-images.dzcdn.net/images/cover/442ffa3d294e1737e290d4c8f6422ab2/1000x1000-000000-80-0-0.jpg", "AK-067": "https://cdn-images.dzcdn.net/images/cover/787d20a5a6660805f5f80b9758b55f81/1000x1000-000000-80-0-0.jpg", "AK-068": "https://cdn-images.dzcdn.net/images/cover/e7d04437e106af77ee4fafecbb3cc072/1000x1000-000000-80-0-0.jpg", "AK-069": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/76/28/4c/76284c99-70d6-4418-06fc-50b8540ebadb/190296695834.jpg/600x600bb.jpg",
+  "AK-070": "https://cdn-images.dzcdn.net/images/cover/a2dbcc10a468c538457a1f073a37af36/1000x1000-000000-80-0-0.jpg", "AK-071": "https://cdn-images.dzcdn.net/images/cover/c3139c015e3ebf1d88506dbc79da219d/1000x1000-000000-80-0-0.jpg", "AK-072": "https://is1-ssl.mzstatic.com/image/thumb/Features/bc/ad/3b/dj.mpaqrght.jpg/600x600bb.jpg", "AK-073": "https://cdn-images.dzcdn.net/images/cover/391b5fbbd36790fd66c22bf17b11644b/1000x1000-000000-80-0-0.jpg",
+  "AK-074": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e9/c8/d6/e9c8d687-21fe-c28a-592b-3adc4cf4be45/mzi.vcqpedgh.jpg/600x600bb.jpg", "AK-075": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/49/8d/d8498d48-1784-f1c4-8a26-e4cbb7d9dce2/cover.jpg/600x600bb.jpg", "AK-076": "https://cdn-images.dzcdn.net/images/cover/ab18580cc4cb500eac6ddb84d743fb23/1000x1000-000000-80-0-0.jpg", "AK-077": "https://cdn-images.dzcdn.net/images/cover/14dcb503bc8b758a324a4bfe68dfb56e/1000x1000-000000-80-0-0.jpg",
+  "AK-078": "https://cdn-images.dzcdn.net/images/cover/b884d45ececafb9fdf7cc765a3cff7a5/1000x1000-000000-80-0-0.jpg", "AK-079": "https://cdn-images.dzcdn.net/images/cover/a8c235802169dac1802227162993f8a3/1000x1000-000000-80-0-0.jpg", "AK-080": "https://cdn-images.dzcdn.net/images/cover/400a0fa5fbe04509909979f8d72953ab/1000x1000-000000-80-0-0.jpg", "AK-081": "https://is1-ssl.mzstatic.com/image/thumb/Features/7f/58/c2/dj.ekwrauno.jpg/600x600bb.jpg",
+  "AK-082": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/f3/f2/72/f3f272c1-cece-f061-d050-afb8a416a5ab/dj.ebplqnsi.jpg/600x600bb.jpg", "AK-083": "https://is1-ssl.mzstatic.com/image/thumb/Music/e0/d1/07/mzi.vgsxqftd.tif/600x600bb.jpg", "AK-084": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/00/64/f4/0064f4b8-f6d5-4d57-d7e7-fa89de6d12d5/22CRGIM35343.rgb.jpg/600x600bb.jpg", "AK-085": "https://cdn-images.dzcdn.net/images/cover/c6a30b6dfbb7a04a4cbb128f5ad8a872/1000x1000-000000-80-0-0.jpg",
+  "AK-086": "https://cdn-images.dzcdn.net/images/cover/f1c80ecded74da97fb95413acb79d7c8/1000x1000-000000-80-0-0.jpg", "AK-087": "https://cdn-images.dzcdn.net/images/cover/e949fad1ad63e16289d15be27f05278e/1000x1000-000000-80-0-0.jpg", "AK-088": "https://cdn-images.dzcdn.net/images/cover/e5e45ea5c46f139b45d51ea3b155014f/1000x1000-000000-80-0-0.jpg", "AK-089": "https://cdn-images.dzcdn.net/images/cover/b21a42c7b6f3dcc283a62f7a171d7497/1000x1000-000000-80-0-0.jpg",
+  "AK-090": "https://cdn-images.dzcdn.net/images/cover/2082e5217141814d803dc45a95488884/1000x1000-000000-80-0-0.jpg", "AK-091": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/06/0e/fe/060efe16-56f5-6ffa-d555-192e99295a71/Deanna_Durbin_-_Can_t_Help_Singing.jpg/600x600bb.jpg", "AK-092": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/fb/f8/9a/fbf89a47-7a04-2c2a-cc3b-e18acdd2c029/196589695925.jpg/600x600bb.jpg", "AK-093": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/a2/2c/61/a22c6175-db7a-0a00-0811-c2aa71ea8dd2/886444095419.jpg/600x600bb.jpg",
+  "AK-095": "https://cdn-images.dzcdn.net/images/cover/3a50ecb73fd27cbdfcf53011b34a4f8c/1000x1000-000000-80-0-0.jpg", "AK-096": "https://cdn-images.dzcdn.net/images/cover/4effa5724620aa9136872ede3c01bf94/1000x1000-000000-80-0-0.jpg", "AK-097": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/4f/d4/8d/4fd48d98-d2fd-3425-1140-10d1643af3d8/00025218051125.rgb.jpg/600x600bb.jpg", "AK-098": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/af/94/1d/af941d34-9c3c-5aa9-f062-9a322d52b939/00724359650753.jpg/600x600bb.jpg",
+  "AK-099": "https://cdn-images.dzcdn.net/images/cover/42888514a6c4258bec5487f9bfea7b44/1000x1000-000000-80-0-0.jpg", "AK-100": "https://cdn-images.dzcdn.net/images/cover/6e9b62644b725547f6fd79c4e1760c1b/1000x1000-000000-80-0-0.jpg", "AK-101": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/66/76/8c/66768c6b-68a1-351e-c89b-d3208e96d11e/888831984207.jpg/600x600bb.jpg", "AK-102": "https://cdn-images.dzcdn.net/images/cover/f11196a363cb06c8a9194b1b2a4d5ea5/1000x1000-000000-80-0-0.jpg",
+  "AK-103": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7b/d6/83/7bd68318-c00d-9ae6-1e25-350423dd32b7/672985478114.png/600x600bb.jpg", "AK-104": "https://cdn-images.dzcdn.net/images/cover/6040dc8414b656955ad2e7df44d9a3ad/1000x1000-000000-80-0-0.jpg", "AK-105": "https://is1-ssl.mzstatic.com/image/thumb/Music/f6/09/43/mzi.jhwdfcbx.jpg/600x600bb.jpg", "AK-106": "https://cdn-images.dzcdn.net/images/cover/10f59e8f4fda7a3ab627f488615d8230/1000x1000-000000-80-0-0.jpg",
+  "AK-107": "https://cdn-images.dzcdn.net/images/cover/fb9fbd93db667e24d4f5dee781e83f7d/1000x1000-000000-80-0-0.jpg", "AK-108": "https://cdn-images.dzcdn.net/images/cover/5a7b09a2884bedc3f342baa812216f0a/1000x1000-000000-80-0-0.jpg", "AK-109": "https://cdn-images.dzcdn.net/images/cover/ffdc405610fbb92fe681e610a6b34aba/1000x1000-000000-80-0-0.jpg", "AK-110": "https://cdn-images.dzcdn.net/images/cover/6f3da3fe8384190a219f1dd4a84607d4/1000x1000-000000-80-0-0.jpg",
+  "AK-111": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/eb/80/ad/eb80ad11-8060-e9ef-b9b4-5a8fe8c03f87/5055354414169.png/600x600bb.jpg", "AK-112": "https://cdn-images.dzcdn.net/images/cover/3b696b40449d94968b9f9eff9f39d11b/1000x1000-000000-80-0-0.jpg", "AK-113": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/a7/2e/73/a72e7387-6994-d0da-3deb-64f301352967/00602577118432.rgb.jpg/600x600bb.jpg", "AK-114": "https://cdn-images.dzcdn.net/images/cover/b7cc5b7f0babd9344dd0ebed3c84e300/1000x1000-000000-80-0-0.jpg",
+  "AK-115": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e7/62/af/e762af62-cc25-3fc4-eacb-44f7220a634b/25UM1IM98147.rgb.jpg/600x600bb.jpg", "AK-116": "https://cdn-images.dzcdn.net/images/cover/dd4607e231cf59c209b591561a8a6e05/1000x1000-000000-80-0-0.jpg", "AK-118": "https://cdn-images.dzcdn.net/images/cover/b8b70d474b7a8f27799e0d665e9b737e/1000x1000-000000-80-0-0.jpg", "AK-119": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/69/4d/b4/694db440-1fdd-0112-16a0-ae501501cb32/14UMGIM07610.rgb.jpg/600x600bb.jpg",
+  "AK-120": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/cc/bf/ae/ccbfae0e-3fdc-6e1a-01f4-eb61a0295f08/0724353545659_1500x1500_300dpi.jpg/600x600bb.jpg", "AK-122": "https://cdn-images.dzcdn.net/images/cover/9b029c81a329ca62177e8bbe77401230/1000x1000-000000-80-0-0.jpg", "AK-123": "https://cdn-images.dzcdn.net/images/cover/78de00db53f6029c16d8e8907a65d2b1/1000x1000-000000-80-0-0.jpg", "AK-124": "https://cdn-images.dzcdn.net/images/cover/1f0365311a9d03c267f175e0ef79f40c/1000x1000-000000-80-0-0.jpg",
+  "AK-125": "https://cdn-images.dzcdn.net/images/cover/e34d44b406921cbdc47251fe7fae37ac/1000x1000-000000-80-0-0.jpg", "AK-126": "https://cdn-images.dzcdn.net/images/cover/b37ec10aa9e5d77eaf64613cbdf8e707/1000x1000-000000-80-0-0.jpg", "AK-128": "https://cdn-images.dzcdn.net/images/cover/299a74997ce86aa202561767ec3ed13c/1000x1000-000000-80-0-0.jpg", "AK-129": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/8a/8c/13/8a8c13e0-06af-1710-7b7d-ebec65fb8361/074643893022.jpg/600x600bb.jpg",
+  "AK-130": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/58/c4/0e/58c40e30-98f8-1215-42f9-82ea7eec6918/22UM1IM16650.rgb.jpg/600x600bb.jpg", "AK-132": "https://cdn-images.dzcdn.net/images/cover/9732751ce91d786dcf30069853697078/1000x1000-000000-80-0-0.jpg", "AK-133": "https://cdn-images.dzcdn.net/images/cover/740bf79272291900c5e1ae95e6b2815a/1000x1000-000000-80-0-0.jpg", "AK-134": "https://cdn-images.dzcdn.net/images/cover/195730d781bb0bb9b723bdfe30ed1977/1000x1000-000000-80-0-0.jpg",
+  "AK-135": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/64/b3/79/64b379dc-73ea-da06-c2d8-a6c06ec42d18/15UMGIM08561.rgb.jpg/600x600bb.jpg", "AK-136": "https://cdn-images.dzcdn.net/images/cover/125690ffcc8afc81ae77421a1537e968/1000x1000-000000-80-0-0.jpg", "AK-137": "https://cdn-images.dzcdn.net/images/cover/c0c481e5f0cf6154db24630381927885/1000x1000-000000-80-0-0.jpg", "AK-138": "https://cdn-images.dzcdn.net/images/cover/5cbc612e5af1602a0beb64d70269b91d/1000x1000-000000-80-0-0.jpg",
+  "AK-139": "https://cdn-images.dzcdn.net/images/cover/f24a4351040ae09175cbd775607aafe6/1000x1000-000000-80-0-0.jpg", "AK-140": "https://cdn-images.dzcdn.net/images/cover/eed917419ae0b958730b075c165dd607/1000x1000-000000-80-0-0.jpg", "AK-141": "https://cdn-images.dzcdn.net/images/cover/4d77cc760e2a52eaceabe47a5002299e/1000x1000-000000-80-0-0.jpg", "AK-142": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/29/10/96/2910963d-98f2-a7ae-3a84-fe6fbb93c03f/0698458359186.jpg/600x600bb.jpg",
+  "AK-143": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/13/b1/2a/13b12a53-629d-fcdd-2cc6-720c08474d0d/4050538868197.jpg/600x600bb.jpg", "AK-144": "https://cdn-images.dzcdn.net/images/cover/ecc661f286dee225904e2679fceb11f3/1000x1000-000000-80-0-0.jpg", "AK-145": "https://cdn-images.dzcdn.net/images/cover/4aa3c6aa41bd06af488ffe0439fc4aca/1000x1000-000000-80-0-0.jpg", "AK-146": "https://cdn-images.dzcdn.net/images/cover/114507bc7f248dccf28f89dab53ded8c/1000x1000-000000-80-0-0.jpg",
+  "AK-147": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a5/e5/f8/a5e5f856-0fd8-7119-b055-33225a426777/18CRGIM07757.rgb.jpg/600x600bb.jpg", "AK-148": "https://cdn-images.dzcdn.net/images/cover/43a8e2b1b035391f58b0927cf1040bc4/1000x1000-000000-80-0-0.jpg", "AK-149": "https://cdn-images.dzcdn.net/images/cover/cb3560d83ededa230d78f7bf047c583a/1000x1000-000000-80-0-0.jpg", "AK-151": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a7/73/c1/a773c1f0-281c-324c-204f-540444080ea8/886443445697.jpg/600x600bb.jpg",
+  "AK-152": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/92/0c/8c/920c8c14-cf08-a973-e4c1-8792f1e9183c/886443445680.jpg/600x600bb.jpg", "AK-153": "https://cdn-images.dzcdn.net/images/cover/8d5df85064bbb1602f5dd22d9b379e2f/1000x1000-000000-80-0-0.jpg", "AK-154": "https://cdn-images.dzcdn.net/images/cover/526d2d27a16da94b6f46fa4e786a34c9/1000x1000-000000-80-0-0.jpg", "AK-156": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a3/84/0a/a3840a6d-44e8-0afe-fc3e-316c517dddfe/5099749521421.jpg/600x600bb.jpg",
+  "AK-157": "https://cdn-images.dzcdn.net/images/cover/925900ccdf0a38b24e8252c019bb5c40/1000x1000-000000-80-0-0.jpg", "AK-158": "https://cdn-images.dzcdn.net/images/cover/925900ccdf0a38b24e8252c019bb5c40/1000x1000-000000-80-0-0.jpg", "AK-159": "https://cdn-images.dzcdn.net/images/cover/95d2544fd59ef84accd2e914e63a53c2/1000x1000-000000-80-0-0.jpg", "AK-160": "https://cdn-images.dzcdn.net/images/cover/524c65f52e5c28344fe1113767f3f997/1000x1000-000000-80-0-0.jpg",
+  "AK-161": "https://cdn-images.dzcdn.net/images/cover/a2bc9d70554ea9e26f0856cdf4687ffa/1000x1000-000000-80-0-0.jpg", "AK-162": "https://cdn-images.dzcdn.net/images/cover/f23213915b13065988cedc78b35de5d1/1000x1000-000000-80-0-0.jpg", "AK-163": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/35/bb/c4/35bbc4eb-9387-97b0-b138-64b7a949ea43/13UABIM03512.rgb.jpg/600x600bb.jpg", "AK-164": "https://cdn-images.dzcdn.net/images/cover/32b6b5174e633cd6d182d00024dddcb5/1000x1000-000000-80-0-0.jpg",
+  "AK-165": "https://cdn-images.dzcdn.net/images/cover/4fcb73352b17d47429a273c5112632b0/1000x1000-000000-80-0-0.jpg", "AK-166": "https://cdn-images.dzcdn.net/images/cover/ef02459f8e72f33acef71617a97d3999/1000x1000-000000-80-0-0.jpg", "AK-167": "https://cdn-images.dzcdn.net/images/cover/1f4b1409ba883a4a22713ecffc656128/1000x1000-000000-80-0-0.jpg", "AK-168": "https://cdn-images.dzcdn.net/images/cover/43cac9ab6e685e81f349d2de249a6ed7/1000x1000-000000-80-0-0.jpg",
+  "AK-169": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/81/2f/27/812f27f8-4c88-7b16-8a54-5113fa169781/dj.jvcruggi.jpg/600x600bb.jpg", "AK-170": "https://cdn-images.dzcdn.net/images/cover/9c2f2f0b88d1a9f9fa2605a5c0909a70/1000x1000-000000-80-0-0.jpg", "AK-171": "https://cdn-images.dzcdn.net/images/cover/32069557a9c4a451638263eeb69df2b4/1000x1000-000000-80-0-0.jpg", "AK-173": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/32/72/68/327268ba-b9dd-b322-2a16-bdd0212df48c/074643865326.jpg/600x600bb.jpg",
+  "AK-174": "https://cdn-images.dzcdn.net/images/cover/e6074d34612feed957b2c3ab48be99f8/1000x1000-000000-80-0-0.jpg", "AK-175": "https://cdn-images.dzcdn.net/images/cover/86d5af2077f5b6ef18fd0ca158a91134/1000x1000-000000-80-0-0.jpg", "AK-176": "https://cdn-images.dzcdn.net/images/cover/158d2c0837812bc9c6c41b31b7565c5e/1000x1000-000000-80-0-0.jpg", "AK-177": "https://cdn-images.dzcdn.net/images/cover/75c0f08e23dca1c8e25b298ee67a41d1/1000x1000-000000-80-0-0.jpg",
+  "AK-178": "https://cdn-images.dzcdn.net/images/cover/e2f2ec90af0b6c1d07bcfac1b6b2586b/1000x1000-000000-80-0-0.jpg", "AK-179": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/53/e9/b9/53e9b9f0-97f4-aac7-ee5b-12c2f2007ad3/884977413878.jpg/600x600bb.jpg", "AK-180": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/0c/11/ca/0c11ca20-7902-b9ef-f65c-5e60c3010234/00602567827191.rgb.jpg/600x600bb.jpg", "AK-181": "https://cdn-images.dzcdn.net/images/cover/a035427bb18a7a99bb7f0e531e8598d8/1000x1000-000000-80-0-0.jpg",
+  "AK-182": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/82/6c/5d/826c5d66-67b7-62f2-4d78-dd3c7b415e08/dj.pifhrvpa.jpg/600x600bb.jpg", "AK-183": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/0f/7a/74/0f7a7472-92fa-e77d-384a-1e4304705e83/dj.jbiruenb.png/600x600bb.jpg", "AK-184": "https://cdn-images.dzcdn.net/images/cover/d54a60499e494039d187a0ca7ed3f2f6/1000x1000-000000-80-0-0.jpg", "AK-185": "https://cdn-images.dzcdn.net/images/cover/00ee8c40862fb4e258fcbeaa17d7199e/1000x1000-000000-80-0-0.jpg",
+  "AK-186": "https://cdn-images.dzcdn.net/images/cover/94d7826584a5c13fa49a1c6411aee206/1000x1000-000000-80-0-0.jpg", "AK-187": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/17/ec/3e17ec6d-f980-c64f-19e0-a6fd8bbf0c10/886445635850.jpg/600x600bb.jpg", "AK-188": "https://cdn-images.dzcdn.net/images/cover/ede2e11516199af680b415cd42d42c28/1000x1000-000000-80-0-0.jpg", "AK-189": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/aa/e0/ab/aae0ab6a-d906-a189-81bf-70b56aa43f7a/886445635843.jpg/600x600bb.jpg",
+  "AK-190": "https://cdn-images.dzcdn.net/images/cover/e635a8510c1a74bc089b3566ebbb9cb8/1000x1000-000000-80-0-0.jpg", "AK-191": "https://cdn-images.dzcdn.net/images/cover/5d7af03204d679ef877b9033d279d8bd/1000x1000-000000-80-0-0.jpg", "AK-192": "https://cdn-images.dzcdn.net/images/cover/1ad6ae4b767c1680e59fd6371661a4a9/1000x1000-000000-80-0-0.jpg", "AK-193": "https://cdn-images.dzcdn.net/images/cover/9181983be98170f86e05504da759ceea/1000x1000-000000-80-0-0.jpg",
+  "AK-194": "https://cdn-images.dzcdn.net/images/cover/a58f4c70b9c51b8902be3f2e875155fe/1000x1000-000000-80-0-0.jpg", "AK-195": "https://cdn-images.dzcdn.net/images/cover/4ca682e61a245cb93065a0e4ec61e404/1000x1000-000000-80-0-0.jpg", "AK-196": "https://cdn-images.dzcdn.net/images/cover/b11b98eb4bea1c8abcff67eee2a7eeb7/1000x1000-000000-80-0-0.jpg", "AK-197": "https://cdn-images.dzcdn.net/images/cover/1d4044ea42a8358d394505dc24a3aa7d/1000x1000-000000-80-0-0.jpg",
+  "AK-198": "https://cdn-images.dzcdn.net/images/cover/e9d3dbc325eebdaf6bc442c2f9a05daa/1000x1000-000000-80-0-0.jpg", "AK-199": "https://cdn-images.dzcdn.net/images/cover/b255afa51b3c1af7872acb56da319c2d/1000x1000-000000-80-0-0.jpg", "AK-200": "https://cdn-images.dzcdn.net/images/cover/699a2625b59e32aeecfc9c29e7af85b1/1000x1000-000000-80-0-0.jpg"
+};
+var COVER_META = {
+  "AK-001": ["Apple", 0], "AK-002": ["Deezer", 0], "AK-003": ["Deezer", 0], "AK-004": ["Deezer", 0],
+  "AK-005": ["Deezer", 0], "AK-006": ["Deezer", 0], "AK-007": ["Deezer", 0], "AK-008": ["Apple", 1],
+  "AK-009": ["Deezer", 0], "AK-010": ["Deezer", 0], "AK-011": ["Deezer", 0], "AK-012": ["Deezer", 0],
+  "AK-013": ["Apple", 0], "AK-014": ["Deezer", 0], "AK-015": ["Apple", 0], "AK-016": ["Deezer", 0],
+  "AK-017": ["Deezer", 0], "AK-018": ["Apple", 1], "AK-019": ["Deezer", 1], "AK-020": ["Deezer", 0],
+  "AK-021": ["Deezer", 0], "AK-022": ["Deezer", 0], "AK-023": ["Deezer", 0], "AK-024": ["Deezer", 0],
+  "AK-025": ["Deezer", 0], "AK-026": ["Deezer", 0], "AK-027": ["Apple", 0], "AK-028": ["Deezer", 0],
+  "AK-029": ["Deezer", 0], "AK-030": ["Deezer", 0], "AK-031": ["Deezer", 0], "AK-032": ["Apple", 1],
+  "AK-033": ["Deezer", 0], "AK-034": ["Apple", 0], "AK-035": ["Deezer", 1], "AK-036": ["Deezer", 1],
+  "AK-037": ["Apple", 1], "AK-039": ["Apple", 1], "AK-040": ["Apple", 1], "AK-041": ["Apple", 1],
+  "AK-042": ["Apple", 1], "AK-043": ["Apple", 1], "AK-044": ["Apple", 1], "AK-045": ["Apple", 1],
+  "AK-046": ["Apple", 1], "AK-047": ["Apple", 1], "AK-048": ["Deezer", 0], "AK-049": ["Deezer", 1],
+  "AK-050": ["Apple", 1], "AK-051": ["Apple", 1], "AK-052": ["Deezer", 1], "AK-053": ["Deezer", 1],
+  "AK-054": ["Apple", 1], "AK-055": ["Deezer", 1], "AK-056": ["Deezer", 1], "AK-057": ["Apple", 1],
+  "AK-058": ["Deezer", 1], "AK-059": ["Deezer", 1], "AK-060": ["Deezer", 1], "AK-061": ["Apple", 1],
+  "AK-062": ["Apple", 1], "AK-063": ["Deezer", 1], "AK-064": ["Apple", 0], "AK-065": ["Deezer", 1],
+  "AK-066": ["Deezer", 1], "AK-067": ["Deezer", 0], "AK-068": ["Deezer", 1], "AK-069": ["Apple", 1],
+  "AK-070": ["Deezer", 1], "AK-071": ["Deezer", 0], "AK-072": ["Apple", 0], "AK-073": ["Deezer", 1],
+  "AK-074": ["Apple", 1], "AK-075": ["Apple", 1], "AK-076": ["Deezer", 1], "AK-077": ["Deezer", 1],
+  "AK-078": ["Deezer", 1], "AK-079": ["Deezer", 1], "AK-080": ["Deezer", 1], "AK-081": ["Apple", 1],
+  "AK-082": ["Apple", 1], "AK-083": ["Apple", 1], "AK-084": ["Apple", 0], "AK-085": ["Deezer", 0],
+  "AK-086": ["Deezer", 0], "AK-087": ["Deezer", 0], "AK-088": ["Deezer", 0], "AK-089": ["Deezer", 0],
+  "AK-090": ["Deezer", 0], "AK-091": ["Apple", 0], "AK-092": ["Apple", 1], "AK-093": ["Apple", 1],
+  "AK-095": ["Deezer", 0], "AK-096": ["Deezer", 0], "AK-097": ["Apple", 1], "AK-098": ["Apple", 1],
+  "AK-099": ["Deezer", 0], "AK-100": ["Deezer", 0], "AK-101": ["Apple", 1], "AK-102": ["Deezer", 0],
+  "AK-103": ["Apple", 0], "AK-104": ["Deezer", 0], "AK-105": ["Apple", 1], "AK-106": ["Deezer", 0],
+  "AK-107": ["Deezer", 0], "AK-108": ["Deezer", 0], "AK-109": ["Deezer", 0], "AK-110": ["Deezer", 0],
+  "AK-111": ["Apple", 1], "AK-112": ["Deezer", 0], "AK-113": ["Apple", 1], "AK-114": ["Deezer", 0],
+  "AK-115": ["Apple", 1], "AK-116": ["Deezer", 0], "AK-118": ["Deezer", 1], "AK-119": ["Apple", 0],
+  "AK-120": ["Apple", 0], "AK-122": ["Deezer", 0], "AK-123": ["Deezer", 0], "AK-124": ["Deezer", 0],
+  "AK-125": ["Deezer", 0], "AK-126": ["Deezer", 0], "AK-128": ["Deezer", 0], "AK-129": ["Apple", 0],
+  "AK-130": ["Apple", 1], "AK-132": ["Deezer", 0], "AK-133": ["Deezer", 0], "AK-134": ["Deezer", 0],
+  "AK-135": ["Apple", 1], "AK-136": ["Deezer", 0], "AK-137": ["Deezer", 0], "AK-138": ["Deezer", 0],
+  "AK-139": ["Deezer", 0], "AK-140": ["Deezer", 0], "AK-141": ["Deezer", 1], "AK-142": ["Apple", 0],
+  "AK-143": ["Apple", 0], "AK-144": ["Deezer", 0], "AK-145": ["Deezer", 0], "AK-146": ["Deezer", 0],
+  "AK-147": ["Apple", 1], "AK-148": ["Deezer", 0], "AK-149": ["Deezer", 0], "AK-151": ["Apple", 0],
+  "AK-152": ["Apple", 1], "AK-153": ["Deezer", 0], "AK-154": ["Deezer", 0], "AK-156": ["Apple", 0],
+  "AK-157": ["Deezer", 0], "AK-158": ["Deezer", 0], "AK-159": ["Deezer", 0], "AK-160": ["Deezer", 1],
+  "AK-161": ["Deezer", 0], "AK-162": ["Deezer", 0], "AK-163": ["Apple", 0], "AK-164": ["Deezer", 0],
+  "AK-165": ["Deezer", 0], "AK-166": ["Deezer", 0], "AK-167": ["Deezer", 0], "AK-168": ["Deezer", 0],
+  "AK-169": ["Apple", 1], "AK-170": ["Deezer", 0], "AK-171": ["Deezer", 0], "AK-173": ["Apple", 0],
+  "AK-174": ["Deezer", 0], "AK-175": ["Deezer", 0], "AK-176": ["Deezer", 0], "AK-177": ["Deezer", 0],
+  "AK-178": ["Deezer", 0], "AK-179": ["Apple", 1], "AK-180": ["Apple", 1], "AK-181": ["Deezer", 0],
+  "AK-182": ["Apple", 0], "AK-183": ["Apple", 0], "AK-184": ["Deezer", 0], "AK-185": ["Deezer", 0],
+  "AK-186": ["Deezer", 0], "AK-187": ["Apple", 0], "AK-188": ["Deezer", 0], "AK-189": ["Apple", 0],
+  "AK-190": ["Deezer", 0], "AK-191": ["Deezer", 0], "AK-192": ["Deezer", 0], "AK-193": ["Deezer", 0],
+  "AK-194": ["Deezer", 0], "AK-195": ["Deezer", 0], "AK-196": ["Deezer", 0], "AK-197": ["Deezer", 0],
+  "AK-198": ["Deezer", 0], "AK-199": ["Deezer", 0], "AK-200": ["Deezer", 0]
+}; /* Ref -> [source, representative?1:0] */
+var OVERRIDE_KEY = "vinylCoverOverrides.v1";
+var coverOverrides = {};
+var overrideStorageOK = false;
+try {
+  var probeKey = OVERRIDE_KEY + ".probe";
+  window.localStorage.setItem(probeKey, "1");
+  window.localStorage.removeItem(probeKey);
+  overrideStorageOK = true;
+  var savedOverrides = window.localStorage.getItem(OVERRIDE_KEY);
+  if(savedOverrides){
+    var parsedOverrides = JSON.parse(savedOverrides);
+    if(parsedOverrides && typeof parsedOverrides === "object") coverOverrides = parsedOverrides;
+  }
+} catch(e) { overrideStorageOK = false; coverOverrides = {}; }
+var byRef = {};
+RECORDS.forEach(function(r){ byRef[r.Ref] = r; });
+Object.keys(coverOverrides).forEach(function(ref){
+  var v = coverOverrides[ref];
+  if(!byRef[ref] || (v !== "placeholder" && !/^https?:\/\//i.test(String(v)))) delete coverOverrides[ref];
+});
+var detailRef = "";
+function initials(name){
+  var words = String(name||"").replace(/[^A-Za-zÀ-ÿ0-9 ]/g," ").split(/\s+/).filter(Boolean);
+  var skip = {the:1,a:1,an:1,and:1,of:1};
+  var letters = [];
+  for(var i=0;i<words.length && letters.length<2;i++){
+    if(skip[words[i].toLowerCase()] && words.length>1) continue;
+    letters.push(words[i][0].toUpperCase());
+  }
+  return letters.join("") || "?";
+}
+var GENRE_HUE = {Pop:338, Rock:16, Jazz:196, Classical:262, Alternative:152};
+function hueFor(r){
+  var base = GENRE_HUE[r.GENRE] != null ? GENRE_HUE[r.GENRE] : 40;
+  var h = 0, name = String(r.ARTIST || "");
+  for(var i=0;i<name.length;i++) h = (h*31 + name.charCodeAt(i)) % 997;
+  return (base + (h % 49) - 24 + 360) % 360;
+}
+function placeholderHtml(r, cls, mode){
+  var small = mode === "initials";
+  var inner = '<span class="disc"><span class="label">'+esc(initials(r.ARTIST))+'</span></span>';
+  if(!small){
+    inner = '<span class="ph-text"><span class="ph-artist">'+esc(r.ARTIST)+'</span>'
+          + '<span class="ph-album">'+esc(r.ALBUM)+'</span></span>' + inner;
+  }
+  return '<span class="cover ph genre-'+esc(String(r.GENRE||"").toLowerCase())
+    + (small ? " small" : "") + (cls ? " "+cls : "")
+    + '" style="--ph-hue:'+hueFor(r)+'" role="img" aria-label="'
+    + esc(r.ARTIST+" — "+r.ALBUM) + '">'+inner+'</span>';
+}
+function effectiveCoverUrl(r){
+  if(Object.prototype.hasOwnProperty.call(coverOverrides, r.Ref)){
+    var v = coverOverrides[r.Ref];
+    return v === "placeholder" ? "" : v;
+  }
+  return COVER_URLS[r.Ref] || "";
+}
+function sizedCoverUrl(url, mode){
+  if(url.indexOf("cdn-images.dzcdn.net") !== -1)
+    return url.replace("/1000x1000-", mode === "initials" ? "/250x250-" : "/500x500-");
+  if(mode === "initials") return url.replace("/600x600bb.", "/300x300bb.");
+  return url;
+}
+function coverHtml(r, cls, mode){
+  var url = effectiveCoverUrl(r);
+  if(url){
+    /* Real cover: the artwork alone — no disc, no artist/album overlay.
+       Names stay below the cover in the card/popup markup. */
+    return '<span class="cover real'+(cls ? " "+cls : "")+'"><img src="'+esc(sizedCoverUrl(url, mode))
+      + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Album cover: '+esc(r.ARTIST+" — "+r.ALBUM)
+      + '" data-ref="'+r.Ref+'" data-cls="'+esc(cls||"")+'" data-mode="'+esc(mode||"")
+      + '" onerror="coverImgError(this)"></span>';
+  }
+  return placeholderHtml(r, cls, mode);
+}
+function coverImgError(img){
+  var r = byRef[img.getAttribute("data-ref")];
+  if(r && img.parentNode){
+    /* Swap in the placeholder sleeve (disc + typography return), keeping
+       any id (e.g. gdCover/dCover in the popups) so its sizing survives. */
+    var id = img.parentNode.id;
+    var html = placeholderHtml(r, img.getAttribute("data-cls"), img.getAttribute("data-mode"));
+    if(id) html = html.replace('<span ', '<span id="'+esc(id)+'" ');
+    img.parentNode.outerHTML = html;
+  }
+}
+function coverNote(r){
+  if(!r) return "";
+  if(Object.prototype.hasOwnProperty.call(coverOverrides, r.Ref)){
+    return coverOverrides[r.Ref] === "placeholder"
+      ? "Cover: placeholder sleeve — your choice on this tablet."
+      : "Cover: artwork you chose on this tablet — may differ from your pressing.";
+  }
+  var meta = COVER_META[r.Ref];
+  if(COVER_URLS[r.Ref] && meta){
+    return "Cover: " + (meta[1] ? "representative " : "") + "album artwork — may differ from your pressing · " + meta[0] + ".";
+  }
+  return "Cover: no confident match yet — placeholder sleeve. Tap “Fix cover” to choose one.";
+}
+function overrideCount(){ return Object.keys(coverOverrides).length; }
+function saveOverrides(){
+  if(!overrideStorageOK) return false;
+  try { window.localStorage.setItem(OVERRIDE_KEY, JSON.stringify(coverOverrides)); return true; }
+  catch(e){ overrideStorageOK = false; return false; }
+}
+function updateOverrideUI(){
+  var n = overrideCount();
+  var sum = document.getElementById("overrideSummary");
+  if(sum) sum.textContent = "Cover fixes on this tablet · " + n;
+  var intro = document.getElementById("overrideIntro");
+  if(intro && !overrideStorageOK)
+    intro.textContent = "This browser is not saving cover fixes between visits, so fixes last for this session only. Export them here before closing, and import the backup next time. Import replaces the fixes currently in use.";
+  var note = document.getElementById("fixSaveNote");
+  if(note) note.textContent = overrideStorageOK
+    ? "Your choice is saved on this tablet and applies everywhere — grid, deal cards, Tonight’s pile and popups — on every future open. Back fixes up from Collector details if you change tablet or browser."
+    : "This browser is not saving between visits, so this fix lasts for this session only. Export a backup from Collector details before closing.";
+}
+function refreshCovers(){
+  renderGuestGrid();
+  renderPile();
+  if(typeof currentDeal !== "undefined" && currentDeal.length) renderDeal();
+  render();
+  if(typeof guestDetailRef !== "undefined" && guestDetailRef && byRef[guestDetailRef]){
+    var gr = byRef[guestDetailRef];
+    document.getElementById("gdCoverWrap").innerHTML = coverHtml(gr, "", "full")
+      .replace('class="cover', 'id="gdCover" class="cover');
+    document.getElementById("gdCoverNote").textContent = coverNote(gr);
+  }
+  if(detailRef && byRef[detailRef]){
+    var dr = byRef[detailRef];
+    document.getElementById("dCoverWrap").innerHTML = coverHtml(dr, "", "full")
+      .replace('class="cover', 'id="dCover" class="cover');
+    document.getElementById("dCoverNote").textContent = coverNote(dr);
+  }
+  updateOverrideUI();
+}
+function setCoverOverride(ref, value){
+  coverOverrides[ref] = value;
+  saveOverrides();
+  refreshCovers();
+}
+function clearCoverOverride(ref){
+  delete coverOverrides[ref];
+  saveOverrides();
+  refreshCovers();
+}
+
+var FIELDS = ["Ref","GENRE","ARTIST","ALBUM","Pressing","Matrix","VALUE","YEAR","YEAR BATCH","Notes","GRAIL","PRESS","STAMP","Washed","RECORD","SLEEVE","PRESSING"];
+var state = {q:"", artist:"", genre:"", decade:"", grail:"", pressing:"", pressType:"", sort:"artist", attention:false, grailsOnly:false, washedOnly:false};
+var lastPickRef = "";
+
+var PRESS_TYPES = {
+  first:       {label:"First / original", def:"PRESS = 1; a first / original pressing."},
+  early:       {label:"Early numbered",   def:"PRESS = 2 or 5; a numbered early pressing."},
+  era:         {label:"ERA",              def:"your PRESS code (meaning to confirm — mostly older pressings, none marked first)."},
+  modern:      {label:"Modern reissue",   def:"PRESS = M (or the 1997 reissue); a later reissue."},
+  unclassified:{label:"Pressing TBC", def:"PRESS blank; pressing to be confirmed."}
+};
+function pressType(r){
+  if(r.PRESS===null||r.PRESS===undefined||r.PRESS==="") return "unclassified";
+  var p=String(r.PRESS);
+  if(p==="1") return "first";
+  if(p==="2"||p==="5") return "early";
+  if(p==="ERA") return "era";
+  if(p==="M"||p==="1997") return "modern";
+  return "unclassified";
+}
+function pressBadgeLabel(r){
+  var t=pressType(r), p=String(r.PRESS);
+  if(t==="first") return "FIRST PRESSING";
+  if(t==="early") return p==="2" ? "2ND PRESSING" : "5TH PRESSING";
+  if(t==="era") return "ERA";
+  if(t==="modern") return p==="1997" ? "1997 REISSUE" : "MODERN REISSUE";
+  return "PRESSING TBC";
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(n){return Number(n||0).toLocaleString("en-GB")}
+function money(n){return "S$"+fmt(n)}
+function blank(v){return v===null||v===undefined||v===""}
+function needsAttention(r){return r.PRESSING==="Check Pressing"||r.PRESSING==="VALIDATE"||blank(r.YEAR)||blank(r.Pressing)}
+function badgesHtml(r){
+  var b='<span class="badge '+pressType(r)+'">'+esc(pressBadgeLabel(r))+'</span>';
+  if(!blank(r.STAMP)) b+='<span class="badge stamper">Stamper '+esc(r.STAMP)+'</span>';
+  if(!blank(r.GRAIL)) b+='<span class="badge grail">★ GRAIL '+esc(r.GRAIL)+'</span>';
+  if(!blank(r.Washed)) b+='<span class="badge washed">WASHED</span>';
+  if(r.PRESSING==="Check Pressing"||r.PRESSING==="VALIDATE")
+    b+='<span class="badge warn">'+esc(r.PRESSING)+'</span>';
+  else if(blank(r.PRESSING))
+    b+='<span class="badge blank">PRESSING blank</span>';
+  return b;
+}
+
+function fillSelect(id, allLabel, options){
+  var el=document.getElementById(id);
+  el.innerHTML='<option value="">'+esc(allLabel)+'</option>'+options.map(function(o){
+    return '<option value="'+esc(o.value)+'">'+esc(o.label)+'</option>'}).join("");
+}
+function counts(key){
+  var m={}; RECORDS.forEach(function(r){var k=blank(r[key])?"__blank":String(r[key]); m[k]=(m[k]||0)+1}); return m;
+}
+var gc=counts("GENRE"), dc=counts("YEAR BATCH");
+fillSelect("fGenre","All genres",Object.keys(gc).sort().map(function(k){return{value:k,label:k+" ("+gc[k]+")"}}));
+var decades=Object.keys(dc).filter(function(k){return k!=="__blank"}).sort();
+fillSelect("fDecade","All decades",decades.map(function(k){return{value:k,label:k+" ("+dc[k]+")"}})
+  .concat([{value:"__blank",label:"No decade / blank ("+(dc["__blank"]||0)+")"}]));
+fillSelect("fGrail","All grail levels",[
+  {value:"P0",label:"P0 (27)"},{value:"P1",label:"P1 (16)"},{value:"P2",label:"P2 (10)"},
+  {value:"__blank",label:"No grail mark (147)"}]);
+fillSelect("fPressing","All pressing statuses",[
+  {value:"Checked",label:"Checked (106)"},{value:"Check Pressing",label:"Check Pressing (31)"},
+  {value:"VALIDATE",label:"VALIDATE (4)"},{value:"__blank",label:"Blank (59)"}]);
+
+/* artist search list */
+var ac=counts("ARTIST");
+var artists=Object.keys(ac).sort(function(a,b){return a.localeCompare(b,undefined,{sensitivity:"base"})});
+document.getElementById("artistList").innerHTML=artists.map(function(a){
+  return '<option value="'+esc(a)+'" label="'+ac[a]+(ac[a]===1?" record":" records")+'"></option>'}).join("");
+
+/* decade chips */
+(function(){
+  var html='<button type="button" class="chip" data-decade="" aria-pressed="true">All decades <span class="cnt">· 200</span></button>';
+  decades.forEach(function(d){
+    html+='<button type="button" class="chip" data-decade="'+esc(d)+'" aria-pressed="false">'+esc(d)+' <span class="cnt">· '+dc[d]+'</span></button>';
+  });
+  html+='<button type="button" class="chip" data-decade="__blank" aria-pressed="false">No decade <span class="cnt">· '+(dc["__blank"]||0)+'</span></button>';
+  document.getElementById("decadeChips").innerHTML=html;
+})();
+
+function matches(r){
+  if(state.attention && !needsAttention(r)) return false;
+  if(state.grailsOnly && blank(r.GRAIL)) return false;
+  if(state.washedOnly && blank(r.Washed)) return false;
+  if(state.pressType && pressType(r)!==state.pressType) return false;
+  if(state.artist){
+    var q=state.artist.toLowerCase(), a=String(r.ARTIST).toLowerCase();
+    var exactExists=artists.some(function(x){return x.toLowerCase()===q});
+    if(exactExists ? a!==q : a.indexOf(q)===-1) return false;
+  }
+  if(state.genre && r.GENRE!==state.genre) return false;
+  if(state.decade){ if(state.decade==="__blank" ? !blank(r["YEAR BATCH"]) : r["YEAR BATCH"]!==state.decade) return false; }
+  if(state.grail){ if(state.grail==="__blank" ? !blank(r.GRAIL) : r.GRAIL!==state.grail) return false; }
+  if(state.pressing){ if(state.pressing==="__blank" ? !blank(r.PRESSING) : r.PRESSING!==state.pressing) return false; }
+  if(state.q){
+    var t=pressType(r);
+    var hay=[r.ARTIST,r.ALBUM,r.Ref,r.GENRE,r.YEAR,r.Pressing,r.Matrix,r.Notes,
+      PRESS_TYPES[t].label,pressBadgeLabel(r),blank(r.PRESS)?"":("PRESS "+r.PRESS),
+      blank(r.STAMP)?"":("Stamper "+r.STAMP),blank(r.GRAIL)?"":("GRAIL "+r.GRAIL),
+      blank(r.Washed)?"":"washed"].map(function(v){return blank(v)?"":String(v)}).join(" ").toLowerCase();
+    var terms=state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    for(var i=0;i<terms.length;i++){ if(hay.indexOf(terms[i])===-1) return false; }
+  }
+  return true;
+}
+function sortRecords(list){
+  var s=state.sort;
+  function cmpStr(a,b){return String(a||"").localeCompare(String(b||""),undefined,{sensitivity:"base"})}
+  list.sort(function(a,b){
+    if(s==="artist") return cmpStr(a.ARTIST,b.ARTIST)||cmpStr(a.ALBUM,b.ALBUM);
+    if(s==="album") return cmpStr(a.ALBUM,b.ALBUM)||cmpStr(a.ARTIST,b.ARTIST);
+    if(s==="ref") return cmpStr(a.Ref,b.Ref);
+    if(s==="valueDesc") return (b.VALUE||0)-(a.VALUE||0);
+    if(s==="valueAsc") return (a.VALUE||0)-(b.VALUE||0);
+    if(s==="yearAsc"||s==="yearDesc"){
+      if(blank(a.YEAR)&&blank(b.YEAR)) return cmpStr(a.Ref,b.Ref);
+      if(blank(a.YEAR)) return 1;
+      if(blank(b.YEAR)) return -1;
+      return s==="yearAsc" ? a.YEAR-b.YEAR : b.YEAR-a.YEAR;
+    }
+    return 0;
+  });
+  return list;
+}
+function card(r){
+  var meta=[r.Ref, blank(r.YEAR)?"Year —":r.YEAR, r.GENRE, blank(r["YEAR BATCH"])?null:r["YEAR BATCH"]]
+    .filter(Boolean).join("  ·  ");
+  return '<button type="button" class="card" data-ref="'+esc(r.Ref)+'">'
+    +'<span class="top">'+coverHtml(r,"thumb","initials")
+    +'<span class="mid"><span class="artist">'+esc(r.ARTIST)+'</span>'
+    +'<span class="album" style="display:block">'+esc(r.ALBUM)+'</span></span>'
+    +'<span class="val"><span class="v">'+money(r.VALUE)+'</span><span class="vl" style="display:block">Value (SGD)</span></span></span>'
+    +'<span class="meta" style="display:block">'+esc(meta)+'</span>'
+    +'<span class="badges">'+badgesHtml(r)+'</span>'
+    +'</button>';
+}
+function syncControls(){
+  var chips=document.querySelectorAll("#pressChips .chip");
+  for(var i=0;i<chips.length;i++)
+    chips[i].setAttribute("aria-pressed",String(chips[i].getAttribute("data-press-type")===state.pressType));
+  var dchips=document.querySelectorAll("#decadeChips .chip");
+  for(var j=0;j<dchips.length;j++)
+    dchips[j].setAttribute("aria-pressed",String(dchips[j].getAttribute("data-decade")===state.decade));
+  document.getElementById("btnAll").setAttribute("aria-pressed",String(!state.attention&&!state.grailsOnly&&!state.washedOnly));
+  document.getElementById("btnAttention").setAttribute("aria-pressed",String(state.attention));
+  document.getElementById("btnGrails").setAttribute("aria-pressed",String(state.grailsOnly));
+  document.getElementById("btnWashed").setAttribute("aria-pressed",String(state.washedOnly));
+}
+function render(){
+  var list=sortRecords(RECORDS.filter(matches));
+  var total=list.reduce(function(s,r){return s+(Number(r.VALUE)||0)},0);
+  document.getElementById("showing").innerHTML=
+    "Showing "+list.length+" of 200 <span>· Value total "+money(total)+" (SGD)</span>";
+  var el=document.getElementById("list");
+  el.innerHTML=list.length?list.map(card).join("")
+    :'<div class="empty">No records match. Try clearing a filter or shortening the search.</div>';
+  var cards=el.querySelectorAll(".card");
+  for(var i=0;i<cards.length;i++){
+    cards[i].addEventListener("click",function(){openDetail(this.getAttribute("data-ref"))});
+  }
+  var pr=document.getElementById("pickResult");
+  pr.className=""; pr.innerHTML=""; lastPickRef="";
+  syncControls();
+}
+function openDetail(ref){
+  var r=null;
+  for(var i=0;i<RECORDS.length;i++){ if(RECORDS[i].Ref===ref){r=RECORDS[i];break} }
+  if(!r) return;
+  detailRef=ref;
+  var t=pressType(r);
+  document.getElementById("dCoverWrap").innerHTML=coverHtml(r,"","full").replace('class="cover','id="dCover" class="cover');
+  document.getElementById("dCoverNote").textContent=coverNote(r);
+  document.getElementById("dArtist").textContent=r.ARTIST;
+  document.getElementById("dAlbum").textContent=r.ALBUM;
+  document.getElementById("dRef").textContent=r.Ref+"  ·  Value "+money(r.VALUE)+" (SGD)";
+  document.getElementById("dBadges").innerHTML=badgesHtml(r);
+  var def="<strong>"+esc(PRESS_TYPES[t].label)+"</strong> — "+esc(PRESS_TYPES[t].def)
+    +" Raw PRESS = "+(blank(r.PRESS)?"blank":esc(r.PRESS))+".";
+  if(!blank(r.STAMP)) def+=" Stamper "+esc(r.STAMP)+" (raw STAMP = "+esc(r.STAMP)+").";
+  if(!blank(r.Washed)) def+=" Washed "+esc(r.Washed)+" — cleaned, ready to play.";
+  document.getElementById("dPressingDef").innerHTML=def;
+  document.getElementById("dFields").innerHTML=FIELDS.map(function(f){
+    var v=r[f];
+    var shown=blank(v)?"—":(f==="VALUE"?money(v):esc(v));
+    return '<div class="frow"><dt>'+esc(f)+'</dt><dd'+(blank(v)?' class="blank"':"")+'>'+shown+'</dd></div>';
+  }).join("");
+  document.getElementById("overlay").className="open";
+  document.getElementById("close").focus();
+}
+function closeDetail(){document.getElementById("overlay").className="";detailRef=""}
+document.getElementById("close").addEventListener("click",closeDetail);
+document.getElementById("overlay").addEventListener("click",function(e){if(e.target===this)closeDetail()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetail()});
+
+/* picker: one random record from the current filtered set */
+function pickRecord(){
+  var list=RECORDS.filter(matches);
+  var pr=document.getElementById("pickResult");
+  pr.className="open";
+  if(!list.length){
+    lastPickRef="";
+    pr.innerHTML='<p class="pempty">Nothing to pick — no records match the current filters. Clear a filter or two, then pick again.</p>';
+    return;
+  }
+  var pool=list;
+  if(list.length>1 && lastPickRef)
+    pool=list.filter(function(r){return r.Ref!==lastPickRef});
+  var r=pool[Math.floor(Math.random()*pool.length)];
+  lastPickRef=r.Ref;
+  var meta=[blank(r.YEAR)?"Year —":r.YEAR, r.GENRE, r.Ref, "Value "+money(r.VALUE)].join("  ·  ");
+  pr.innerHTML='<p class="eyebrow">Your pick — from '+list.length+(list.length===1?" matching record":" matching records")+'</p>'
+    +'<div class="pickflex">'+coverHtml(r,"pickcover","full")
+    +'<div class="picktext"><p class="partist">'+esc(r.ARTIST)+'</p>'
+    +'<p class="palbum">'+esc(r.ALBUM)+'</p>'
+    +'<p class="pmeta">'+esc(meta)+'</p>'
+    +'<div class="badges">'+badgesHtml(r)+'</div></div></div>'
+    +'<div class="pickactions"><button type="button" id="pickAgain">Pick another</button>'
+    +'<button type="button" id="pickDetail">Full details</button></div>';
+  document.getElementById("pickAgain").addEventListener("click",pickRecord);
+  document.getElementById("pickDetail").addEventListener("click",function(){openDetail(r.Ref)});
+  pr.scrollIntoView({block:"nearest"});
+}
+document.getElementById("pickBtn").addEventListener("click",pickRecord);
+
+function bars(elId,key,order,filterId,stateKey,labels){
+  var groups={};
+  RECORDS.forEach(function(r){
+    var k=key==="__pressType"?pressType(r):(blank(r[key])?"__blank":String(r[key]));
+    if(!groups[k])groups[k]={n:0,v:0};
+    groups[k].n++; groups[k].v+=Number(r.VALUE)||0;
+  });
+  var max=Math.max.apply(null,Object.keys(groups).map(function(k){return groups[k].n}));
+  document.getElementById(elId).innerHTML=order.filter(function(k){return groups[k]}).map(function(k){
+    var g=groups[k], label=labels&&labels[k]?labels[k]:(k==="__blank"?"Blank":k);
+    return '<button type="button" class="barbtn" data-k="'+esc(k)+'"><span>'+esc(label)+'</span>'
+      +'<span class="track"><span class="fill" style="width:'+Math.round(g.n/max*100)+'%"></span></span>'
+      +'<span class="nums">'+g.n+' · '+money(g.v)+'</span></button>';
+  }).join("");
+  var btns=document.getElementById(elId).querySelectorAll(".barbtn");
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click",function(){
+      var k=this.getAttribute("data-k");
+      state[stateKey]=(stateKey==="pressType"&&state.pressType===k)?"":k;
+      if(filterId) document.getElementById(filterId).value=state[stateKey];
+      render();
+      document.getElementById("showing").scrollIntoView({block:"center"});
+    });
+  }
+}
+bars("genreBars","GENRE",["Pop","Classical","Jazz","Alternative","Rock"],"fGenre","genre");
+bars("decadeBars","YEAR BATCH",decades.concat(["__blank"]),"fDecade","decade",{"__blank":"No decade"});
+bars("pressBars","__pressType",["first","early","era","modern","unclassified"],null,"pressType",
+  {first:"First / original",early:"Early numbered",era:"ERA",modern:"Modern reissue",unclassified:"Pressing TBC"});
+
+document.getElementById("search").addEventListener("input",function(){state.q=this.value.trim();render()});
+document.getElementById("fArtist").addEventListener("input",function(){state.artist=this.value.trim();render()});
+[["fGenre","genre"],["fDecade","decade"],["fGrail","grail"],["fPressing","pressing"],["fSort","sort"]]
+.forEach(function(pair){
+  document.getElementById(pair[0]).addEventListener("change",function(){state[pair[1]]=this.value;render()});
+});
+var pressChips=document.querySelectorAll("#pressChips .chip");
+for(var pc=0;pc<pressChips.length;pc++){
+  pressChips[pc].addEventListener("click",function(){
+    state.pressType=this.getAttribute("data-press-type"); render();
+  });
+}
+var decadeChips=document.querySelectorAll("#decadeChips .chip");
+for(var dci=0;dci<decadeChips.length;dci++){
+  decadeChips[dci].addEventListener("click",function(){
+    state.decade=this.getAttribute("data-decade");
+    document.getElementById("fDecade").value=state.decade;
+    render();
+  });
+}
+document.getElementById("btnAll").addEventListener("click",function(){
+  state.attention=false; state.grailsOnly=false; state.washedOnly=false; render();
+});
+document.getElementById("btnAttention").addEventListener("click",function(){state.attention=!state.attention;render()});
+document.getElementById("btnGrails").addEventListener("click",function(){state.grailsOnly=!state.grailsOnly;render()});
+document.getElementById("btnWashed").addEventListener("click",function(){state.washedOnly=!state.washedOnly;render()});
+document.getElementById("clear").addEventListener("click",function(){
+  state={q:"",artist:"",genre:"",decade:"",grail:"",pressing:"",pressType:"",sort:"artist",attention:false,grailsOnly:false,washedOnly:false};
+  document.getElementById("search").value="";
+  document.getElementById("fArtist").value="";
+  ["fGenre","fDecade","fGrail","fPressing"].forEach(function(id){document.getElementById(id).value=""});
+  document.getElementById("fSort").value="artist";
+  render();
+});
+render();
+
+/* ===== guest picking view ===== */
+var gState = {genre:"", era:"", special:"", q:""};
+var pile = [];            /* refs chosen for tonight, session only */
+var excluded = {};        /* refs marked "Not tonight", session only */
+var currentDeal = [];     /* refs currently dealt */
+var dealCount = 0;
+var guestDetailRef = "";
+
+function eraOf(r){
+  if(blank(r.YEAR)) return "";
+  if(r.YEAR < 1960) return "1950s";
+  if(r.YEAR < 1970) return "1960s";
+  if(r.YEAR < 1980) return "1970s";
+  if(r.YEAR < 1990) return "1980s";
+  if(r.YEAR < 2000) return "1990s";
+  return "2000s+";
+}
+function guestMatches(r){
+  if(gState.genre && r.GENRE !== gState.genre) return false;
+  if(gState.era && eraOf(r) !== gState.era) return false;
+  if(gState.special === "first" && pressType(r) !== "first") return false;
+  if(gState.special === "grails" && blank(r.GRAIL)) return false;
+  if(gState.special === "washed" && blank(r.Washed)) return false;
+  if(gState.q){
+    var hay = (r.ARTIST + " " + r.ALBUM).toLowerCase();
+    var terms = gState.q.toLowerCase().split(/\s+/).filter(Boolean);
+    for(var i=0;i<terms.length;i++){ if(hay.indexOf(terms[i]) === -1) return false; }
+  }
+  return true;
+}
+function guestList(){
+  return RECORDS.filter(guestMatches).sort(function(a,b){
+    return String(a.ARTIST).localeCompare(String(b.ARTIST), undefined, {sensitivity:"base"})
+        || String(a.ALBUM).localeCompare(String(b.ALBUM), undefined, {sensitivity:"base"});
+  });
+}
+function gTags(r){
+  var t = '<span class="gtag '+pressType(r)+'">'+esc(pressBadgeLabel(r))+'</span>';
+  if(!blank(r.GRAIL)) t += '<span class="gtag grail">★ GRAIL '+esc(r.GRAIL)+'</span>';
+  return '<span class="gtags">'+t+'</span>';
+}
+function gCard(r){
+  return '<button type="button" class="gcard'+(pile.indexOf(r.Ref)!==-1 ? " inpile"
+    : (excluded[r.Ref] ? " excluded" : ""))
+    + '" data-ref="'+r.Ref+'" title="'+esc(r.ARTIST+" — "+r.ALBUM)+'">'
+    + coverHtml(r, "", "full")
+    + '<span class="gartist">'+esc(r.ARTIST)+'</span>'
+    + '<span class="galbum">'+esc(r.ALBUM)+'</span>'
+    + '<span class="gyear">'+(blank(r.YEAR) ? "" : r.YEAR)+'</span>'
+    + gTags(r)
+    + '</button>';
+}
+function chipRow(elId, options, key){
+  var el = document.getElementById(elId);
+  el.innerHTML = options.map(function(o){
+    return '<button type="button" class="gchip" data-v="'+esc(o[0])+'" aria-pressed="'
+      + String(gState[key] === o[0]) + '">'+esc(o[1])+'</button>';
+  }).join("");
+  var btns = el.querySelectorAll(".gchip");
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){
+      gState[key] = this.getAttribute("data-v");
+      closeDeal();
+      renderGuest();
+    });
+  }
+}
+function renderChips(){
+  chipRow("gGenreChips", [["","All"],["Pop","Pop"],["Rock","Rock"],["Jazz","Jazz"],
+    ["Classical","Classical"],["Alternative","Alternative"]], "genre");
+  chipRow("gEraChips", [["","All"],["1950s","1950s & earlier"],["1960s","1960s"],["1970s","1970s"],
+    ["1980s","1980s"],["1990s","1990s"],["2000s+","2000s+"]], "era");
+  chipRow("gSpecialChips", [["","All"],["first","First pressings"],["grails","★ Grails"],
+    ["washed","Washed & ready"]], "special");
+}
+function renderPile(){
+  document.getElementById("pileTitle").textContent =
+    "Tonight’s pile" + (pile.length ? " · " + pile.length : "");
+  document.getElementById("clearPile").hidden = !pile.length;
+  var body = document.getElementById("pileBody");
+  if(!pile.length){
+    body.innerHTML = '<p class="pileempty">Nothing yet — tap a cover and choose “Play this”.</p>';
+    return;
+  }
+  body.innerHTML = '<div id="pileItems">' + pile.map(function(ref){
+    var r = byRef[ref];
+    return '<span class="pileitem">' + coverHtml(r, "", "initials")
+      + '<span class="ptext" title="'+esc(r.ARTIST+" — "+r.ALBUM)+'"><span class="partist2">'+esc(r.ARTIST)+'</span>'
+      + '<span class="palbum2">'+esc(r.ALBUM)+'</span>'+gTags(r)+'</span>'
+      + '<button type="button" class="remove" data-ref="'+ref+'" aria-label="Remove '
+      + esc(r.ARTIST+" — "+r.ALBUM) + ' from tonight’s pile">✕</button></span>';
+  }).join("") + '</div>';
+  var btns = body.querySelectorAll(".remove");
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){
+      pile = pile.filter(function(x){ return x !== this.getAttribute("data-ref"); }.bind(this));
+      renderPile(); renderGuestGrid();
+    });
+  }
+}
+function renderGuestGrid(){
+  var list = guestList();
+  document.getElementById("gShowing").textContent =
+    list.length + (list.length === 1 ? " record" : " records")
+    + (gState.genre || gState.era || gState.special || gState.q ? " match those filters" : " to choose from");
+  var grid = document.getElementById("gGrid");
+  grid.innerHTML = list.length ? list.map(gCard).join("")
+    : '<div class="gempty">Nothing on the shelf matches that combination.<br>'
+      + '<button type="button" id="gEmptyReset">Reset — show everything</button></div>';
+  var cards = grid.querySelectorAll(".gcard");
+  for(var i=0;i<cards.length;i++){
+    cards[i].addEventListener("click", function(){ openGuestDetail(this.getAttribute("data-ref")); });
+  }
+  var er = document.getElementById("gEmptyReset");
+  if(er) er.addEventListener("click", resetGuest);
+}
+function renderGuest(){ renderChips(); renderGuestGrid(); }
+
+function dealPool(){
+  return guestList().filter(function(r){
+    return !excluded[r.Ref] && pile.indexOf(r.Ref) === -1;
+  });
+}
+function deal(n){
+  dealCount = n;
+  var pool = dealPool();
+  var panel = document.getElementById("dealPanel");
+  panel.className = "open";
+  if(!pool.length){
+    currentDeal = [];
+    document.getElementById("dealTitle").textContent = "Nothing left to deal";
+    document.getElementById("dealCards").className = "";
+    document.getElementById("dealCards").innerHTML =
+      '<div class="gempty">Every record matching those filters is already in tonight’s pile '
+      + 'or marked “Not tonight”. Loosen a filter, or start again.<br>'
+      + '<button type="button" id="gDealReset">Reset — show everything</button></div>';
+    var dr = document.getElementById("gDealReset");
+    if(dr) dr.addEventListener("click", resetGuest);
+    return;
+  }
+  var take = Math.min(n, pool.length), picked = [], guard = 0;
+  do {
+    var shuffled = pool.slice();
+    for(var i=shuffled.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1)), tmp = shuffled[i];
+      shuffled[i] = shuffled[j]; shuffled[j] = tmp;
+    }
+    picked = shuffled.slice(0, take).map(function(r){ return r.Ref; });
+    guard++;
+  } while(pool.length > take && guard < 8
+          && picked.slice().sort().join() === currentDeal.slice().sort().join());
+  currentDeal = picked;
+  renderDeal();
+  panel.scrollIntoView({block:"nearest"});
+}
+function renderDeal(){
+  document.getElementById("dealTitle").textContent =
+    currentDeal.length === 1 ? "Fate has spoken — how about this?"
+    : currentDeal.length === 2 ? "Two left on the table — pick one"
+    : "Three on the table — pick one";
+  var wrap = document.getElementById("dealCards");
+  wrap.className = currentDeal.length === 1 ? "single" : "";
+  wrap.innerHTML = currentDeal.map(function(ref){
+    var r = byRef[ref];
+    return '<button type="button" class="dealcard'+(pile.indexOf(ref)!==-1 ? " inpile" : "")+'" data-ref="'+ref+'" title="'+esc(r.ARTIST+" — "+r.ALBUM)+'">'
+      + coverHtml(r, "", "full")
+      + '<span class="dartist">'+esc(r.ARTIST)+'</span>'
+      + '<span class="dalbum">'+esc(r.ALBUM)+'</span>'
+      + '<span class="dyear">'+[blank(r.YEAR)?null:r.YEAR, r.GENRE].filter(Boolean).join(" · ")+'</span>'
+      + gTags(r)
+      + '</button>';
+  }).join("");
+  var cards = wrap.querySelectorAll(".dealcard");
+  for(var i=0;i<cards.length;i++){
+    cards[i].addEventListener("click", function(){ openGuestDetail(this.getAttribute("data-ref")); });
+  }
+}
+
+function washedLabel(v){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v));
+  if(!m) return String(v);
+  var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return Number(m[3]) + " " + months[Number(m[2]) - 1] + " " + m[1];
+}
+function conditionHtml(r){
+  var rec = blank(r.RECORD) ? "" : String(r.RECORD);
+  var slv = blank(r.SLEEVE) ? "" : String(r.SLEEVE);
+  var washed = blank(r.Washed) ? "" : washedLabel(r.Washed);
+  if(!rec && !slv && !washed) return "Condition not graded yet";
+  if(!rec && !slv) return "Condition not graded yet · Washed " + esc(washed);
+  var parts = [];
+  parts.push("Record " + (rec ? '<span class="ggrade">' + esc(rec) + "</span>" : "—"));
+  parts.push("Sleeve " + (slv ? '<span class="ggrade">' + esc(slv) + "</span>" : "—"));
+  if(washed) parts.push("Washed " + esc(washed));
+  return '<span class="gcondlabel">Condition</span> · ' + parts.join(" · ");
+}
+function openGuestDetail(ref){
+  var r = byRef[ref];
+  if(!r) return;
+  guestDetailRef = ref;
+  document.getElementById("gdCoverWrap").innerHTML = coverHtml(r, "", "full")
+    .replace('class="cover', 'id="gdCover" class="cover');
+  document.getElementById("gdArtist").textContent = r.ARTIST;
+  document.getElementById("gdAlbum").textContent = r.ALBUM;
+  document.getElementById("gdMeta").textContent =
+    [blank(r.YEAR) ? null : r.YEAR, r.GENRE].filter(Boolean).join("  ·  ");
+  var pressHtml = gTags(r);
+  if(!blank(r.STAMP)) pressHtml += '<span class="gstamper">Stamper '+esc(r.STAMP)+'</span>';
+  document.getElementById("gdPress").innerHTML = pressHtml;
+  document.getElementById("gdCondition").innerHTML = conditionHtml(r);
+  document.getElementById("gdCoverNote").textContent = coverNote(r);
+  document.getElementById("gdPlay").textContent =
+    pile.indexOf(ref) !== -1 ? "Remove from tonight’s pile" : "Play this";
+  document.getElementById("gdNot").style.display = pile.indexOf(ref) !== -1 ? "none" : "";
+  document.getElementById("guestOverlay").className = "open";
+  document.getElementById("gdPlay").focus();
+}
+function closeGuestDetail(){
+  document.getElementById("guestOverlay").className = "";
+  guestDetailRef = "";
+}
+document.getElementById("gdBack").addEventListener("click", closeGuestDetail);
+document.getElementById("guestOverlay").addEventListener("click", function(e){
+  if(e.target === this) closeGuestDetail();
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") closeGuestDetail();
+});
+document.getElementById("gdPlay").addEventListener("click", function(){
+  var ref = guestDetailRef;
+  if(!ref) return;
+  if(pile.indexOf(ref) !== -1){
+    pile = pile.filter(function(x){ return x !== ref; });
+  } else {
+    pile.push(ref);
+    delete excluded[ref];
+    currentDeal = currentDeal.filter(function(x){ return x !== ref; });
+    if(currentDeal.length) renderDeal();
+    else document.getElementById("dealPanel").className = "";
+  }
+  closeGuestDetail();
+  renderPile(); renderGuestGrid();
+  document.getElementById("pile").scrollIntoView({block:"nearest"});
+});
+document.getElementById("gdNot").addEventListener("click", function(){
+  var ref = guestDetailRef;
+  if(!ref) return;
+  excluded[ref] = true;
+  if(currentDeal.indexOf(ref) !== -1){
+    var pool = dealPool().filter(function(r){ return currentDeal.indexOf(r.Ref) === -1; });
+    if(pool.length){
+      var repl = pool[Math.floor(Math.random()*pool.length)].Ref;
+      currentDeal = currentDeal.map(function(x){ return x === ref ? repl : x; });
+      renderDeal();
+    } else {
+      currentDeal = currentDeal.filter(function(x){ return x !== ref; });
+      if(currentDeal.length) renderDeal();
+      else document.getElementById("dealPanel").className = "";
+    }
+  }
+  closeGuestDetail();
+  renderGuestGrid();
+});
+document.getElementById("clearPile").addEventListener("click", function(){
+  pile = [];
+  renderPile(); renderGuestGrid();
+  if(currentDeal.length) renderDeal();
+  document.getElementById("pileTitle").focus({preventScroll:true});
+});
+document.getElementById("surpriseBtn").addEventListener("click", function(){ deal(1); });
+document.getElementById("deal3Btn").addEventListener("click", function(){ deal(3); });
+document.getElementById("redealBtn").addEventListener("click", function(){ deal(dealCount || 3); });
+function closeDeal(){
+  document.getElementById("dealPanel").className = "";
+  currentDeal = [];
+}
+document.getElementById("dealClose").addEventListener("click", closeDeal);
+document.getElementById("gSearch").addEventListener("input", function(){
+  gState.q = this.value.trim(); closeDeal(); renderGuestGrid();
+});
+function resetGuest(){
+  gState = {genre:"", era:"", special:"", q:""};
+  excluded = {};
+  document.getElementById("gSearch").value = "";
+  closeDeal();
+  renderGuest();
+  renderPile();
+}
+document.getElementById("gReset").addEventListener("click", resetGuest);
+document.getElementById("toCollector").addEventListener("click", function(){
+  document.getElementById("guestView").hidden = true;
+  document.getElementById("collectorView").hidden = false;
+  render();
+  window.scrollTo(0,0);
+});
+document.getElementById("toGuest").addEventListener("click", function(){
+  document.getElementById("collectorView").hidden = true;
+  document.getElementById("guestView").hidden = false;
+  window.scrollTo(0,0);
+});
+
+/* ===== fix cover on the tablet: live JSONP search (Apple + Deezer), tap to
+   apply, saved as a local override that wins over the built-in cover ===== */
+var fixRef = "";
+var fixCandidates = [];
+var jsonpSeq = 0;
+function jsonp(url, onDone){
+  var cbName = "__vinylJsonp" + (++jsonpSeq) + "_" + Date.now();
+  var script = document.createElement("script");
+  var finished = false;
+  var timer = setTimeout(function(){ finish(null); }, 14000);
+  function finish(data){
+    if(finished) return;
+    finished = true;
+    clearTimeout(timer);
+    try { delete window[cbName]; } catch(e){ window[cbName] = undefined; }
+    if(script.parentNode) script.parentNode.removeChild(script);
+    onDone(data);
+  }
+  window[cbName] = function(data){ finish(data); };
+  script.onerror = function(){ finish(null); };
+  script.src = url + (url.indexOf("?") === -1 ? "?" : "&") + "callback=" + cbName;
+  document.head.appendChild(script);
+}
+function fixStatus(html){ document.getElementById("fixStatus").innerHTML = html; }
+function updateFixCurrent(){
+  var r = byRef[fixRef];
+  if(!r) return;
+  document.getElementById("fixCurrentWrap").innerHTML = coverHtml(r, "", "full")
+    .replace('class="cover', 'style="width:104px;height:104px" class="cover');
+  var state = Object.prototype.hasOwnProperty.call(coverOverrides, fixRef)
+    ? (coverOverrides[fixRef] === "placeholder"
+        ? "<strong>Placeholder</strong> — your choice on this tablet."
+        : "<strong>Your chosen cover</strong> — saved on this tablet.")
+    : (COVER_URLS[fixRef] ? "<strong>Built-in cover</strong> — " + esc(coverNote(r).replace(/^Cover: /,""))
+                          : "<strong>Placeholder</strong> — no confident built-in match yet.");
+  document.getElementById("fixCurrentNote").innerHTML = state
+    + "<br>Tap a result below to replace it, or use the options at the bottom.";
+}
+function openFixCover(ref){
+  var r = byRef[ref];
+  if(!r) return;
+  fixRef = ref;
+  document.getElementById("fixSub").textContent = r.ARTIST + " — " + r.ALBUM + " · " + r.Ref;
+  document.getElementById("fixQuery").value = r.ARTIST + " " + r.ALBUM;
+  document.getElementById("fixUrl").value = "";
+  document.getElementById("fixOverlay").className = "open";
+  updateOverrideUI();
+  updateFixCurrent();
+  searchFixCovers();
+  document.getElementById("fixQuery").focus();
+}
+function closeFixCover(){
+  document.getElementById("fixOverlay").className = "";
+  fixRef = "";
+}
+function applyFix(value, message){
+  if(!fixRef) return;
+  if(value === null) clearCoverOverride(fixRef);
+  else setCoverOverride(fixRef, value);
+  updateFixCurrent();
+  fixStatus('<span class="ok">✓ ' + esc(message) + '</span> '
+    + (overrideStorageOK ? "Saved on this tablet." : "This session only — export a backup from Collector details."));
+}
+function searchFixCovers(){
+  var q = document.getElementById("fixQuery").value.trim();
+  if(!q){ fixStatus("Type an artist and album to search."); return; }
+  fixCandidates = [];
+  document.getElementById("fixCandidates").innerHTML = "";
+  fixStatus("Searching Apple and Deezer for “" + esc(q) + "”…");
+  var pending = 2, got = [], anyReply = false;
+  function collect(list){
+    if(list) { anyReply = true; got = got.concat(list); }
+    if(--pending > 0) return;
+    var seen = {}, out = [];
+    got.forEach(function(c){
+      var key = (c.artist + "|" + c.album).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      if(seen[key] || seen[c.url]) return;
+      seen[key] = 1; seen[c.url] = 1; out.push(c);
+    });
+    var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    out.sort(function(a, b){
+      function score(c){
+        var hay = (c.artist + " " + c.album).toLowerCase(), n = 0;
+        terms.forEach(function(t){ if(hay.indexOf(t) !== -1) n++; });
+        return n;
+      }
+      return score(b) - score(a);
+    });
+    fixCandidates = out.slice(0, 24);
+    if(!fixCandidates.length){
+      fixStatus(anyReply
+        ? "No covers found for that search. Tweak the words above and search again, or paste an image link below."
+        : "Couldn’t reach Apple or Deezer — check the tablet’s internet, then search again. Pasting an image link below still works.");
+      return;
+    }
+    fixStatus(fixCandidates.length + " possible covers — tap the right one.");
+    document.getElementById("fixCandidates").innerHTML = fixCandidates.map(function(c, i){
+      return '<button type="button" class="fixcand" data-i="' + i + '">'
+        + '<img src="' + esc(c.thumb) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">'
+        + '<span class="fc-artist">' + esc(c.artist) + '</span>'
+        + '<span class="fc-album">' + esc(c.album) + '</span>'
+        + '<span class="fc-source">' + esc(c.source) + '</span></button>';
+    }).join("");
+    var btns = document.querySelectorAll("#fixCandidates .fixcand");
+    for(var i = 0; i < btns.length; i++){
+      btns[i].addEventListener("click", function(){
+        var c = fixCandidates[Number(this.getAttribute("data-i"))];
+        if(c) applyFix(c.url, "Cover updated to " + c.artist + " — " + c.album + ".");
+      });
+    }
+  }
+  jsonp("https://itunes.apple.com/search?term=" + encodeURIComponent(q)
+      + "&media=music&entity=album&limit=12", function(data){
+    if(!data || !data.results) return collect(null);
+    collect(data.results.filter(function(x){ return x.artworkUrl100; }).map(function(x){
+      return { artist: x.artistName || "", album: x.collectionName || "", source: "Apple",
+               thumb: x.artworkUrl100,
+               url: x.artworkUrl100.replace(/\/\d+x\d+bb\./, "/600x600bb.") };
+    }));
+  });
+  jsonp("https://api.deezer.com/search/album?q=" + encodeURIComponent(q)
+      + "&limit=12&output=jsonp", function(data){
+    if(!data || !data.data) return collect(null);
+    collect(data.data.filter(function(x){ return x.cover_xl || x.cover_big; }).map(function(x){
+      return { artist: (x.artist && x.artist.name) || "", album: x.title || "", source: "Deezer",
+               thumb: x.cover_medium || x.cover_big,
+               url: x.cover_xl || x.cover_big };
+    }));
+  });
+}
+document.getElementById("gdFix").addEventListener("click", function(){ openFixCover(guestDetailRef); });
+document.getElementById("dFix").addEventListener("click", function(){ openFixCover(detailRef); });
+document.getElementById("fixClose").addEventListener("click", closeFixCover);
+document.getElementById("fixDone").addEventListener("click", closeFixCover);
+document.getElementById("fixOverlay").addEventListener("click", function(e){ if(e.target === this) closeFixCover(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeFixCover(); });
+document.getElementById("fixSearchBtn").addEventListener("click", searchFixCovers);
+document.getElementById("fixQuery").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); searchFixCovers(); }
+});
+document.getElementById("fixUrlBtn").addEventListener("click", function(){
+  var url = document.getElementById("fixUrl").value.trim();
+  if(!/^https?:\/\/\S+$/i.test(url)){
+    fixStatus("That doesn’t look like an image link — it should start with https:// and point straight at a picture.");
+    return;
+  }
+  applyFix(url, "Cover updated from your pasted link.");
+});
+document.getElementById("fixPlaceholder").addEventListener("click", function(){
+  applyFix("placeholder", "Placeholder sleeve in use.");
+});
+document.getElementById("fixReset").addEventListener("click", function(){
+  applyFix(null, COVER_URLS[fixRef] ? "Back to the built-in cover." : "Back to the placeholder sleeve.");
+});
+
+/* ===== export / import / clear cover fixes (Collector details) ===== */
+function overrideStatus(html){ document.getElementById("overrideStatus").innerHTML = html; }
+function overridesJsonText(){ return JSON.stringify(coverOverrides, null, 2); }
+document.getElementById("exportOverrides").addEventListener("click", function(){
+  var text = overridesJsonText();
+  document.getElementById("overrideJson").value = text;
+  try {
+    var blob = new Blob([text], {type: "application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "vinyl-cover-fixes.json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    overrideStatus('<span class="ok">✓ Exported ' + overrideCount() + ' cover fix(es)</span> — downloaded as vinyl-cover-fixes.json, and shown in the box above to copy.');
+  } catch(e){
+    overrideStatus("The backup is in the box above — copy it somewhere safe.");
+  }
+});
+document.getElementById("copyOverrides").addEventListener("click", function(){
+  var box = document.getElementById("overrideJson");
+  if(!box.value.trim()) box.value = overridesJsonText();
+  box.focus(); box.select();
+  function done(){ overrideStatus('<span class="ok">✓ Backup copied</span> — ' + overrideCount() + ' cover fix(es).'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(done, function(){
+      try { document.execCommand("copy"); done(); }
+      catch(e){ overrideStatus("Copy didn’t work here — the backup is selected in the box; copy it manually."); }
+    });
+  } else {
+    try { document.execCommand("copy"); done(); }
+    catch(e){ overrideStatus("Copy didn’t work here — the backup is selected in the box; copy it manually."); }
+  }
+});
+document.getElementById("importOverrides").addEventListener("click", function(){
+  var text = document.getElementById("overrideJson").value.trim();
+  if(!text){ overrideStatus("Paste a cover-fix backup into the box first, then tap Import fixes."); return; }
+  var parsed;
+  try { parsed = JSON.parse(text); }
+  catch(e){ overrideStatus("That backup isn’t valid JSON — check the paste and try again. Nothing was changed."); return; }
+  if(!parsed || typeof parsed !== "object" || Array.isArray(parsed)){
+    overrideStatus("That backup doesn’t look like cover fixes. Nothing was changed."); return;
+  }
+  var clean = {}, skipped = 0;
+  Object.keys(parsed).forEach(function(ref){
+    var v = parsed[ref];
+    if(byRef[ref] && (v === "placeholder" || /^https?:\/\/\S+$/i.test(String(v)))) clean[ref] = v;
+    else skipped++;
+  });
+  coverOverrides = clean;
+  saveOverrides();
+  refreshCovers();
+  overrideStatus('<span class="ok">✓ Imported ' + overrideCount() + ' cover fix(es)</span>'
+    + (skipped ? " — " + skipped + " entr" + (skipped === 1 ? "y" : "ies") + " skipped (unknown record or bad link)." : ".")
+    + (overrideStorageOK ? " Saved on this tablet." : " This session only — this browser isn’t saving between visits."));
+});
+var clearArmed = false, clearTimer = null;
+document.getElementById("clearOverrides").addEventListener("click", function(){
+  if(!overrideCount()){ overrideStatus("No cover fixes saved on this tablet — nothing to clear."); return; }
+  if(!clearArmed){
+    clearArmed = true;
+    this.textContent = "Tap again to clear all " + overrideCount() + " fixes";
+    clearTimer = setTimeout(function(){
+      clearArmed = false;
+      document.getElementById("clearOverrides").textContent = "Clear all fixes";
+    }, 5000);
+    return;
+  }
+  clearTimeout(clearTimer);
+  clearArmed = false;
+  this.textContent = "Clear all fixes";
+  coverOverrides = {};
+  saveOverrides();
+  refreshCovers();
+  overrideStatus('<span class="ok">✓ All cover fixes cleared</span> — every record is back to its built-in cover or placeholder.');
+});
+updateOverrideUI();
+
+renderPile();
+renderGuest();
+
+</script>
+<script>
+(function(){
+  var btn = document.getElementById("fsToggle");
+  if(!btn) return;
+  var root = document.documentElement;
+  var request = root.requestFullscreen || root.webkitRequestFullscreen;
+  var exit = document.exitFullscreen || document.webkitExitFullscreen;
+  if(!request || !exit || document.fullscreenEnabled === false){
+    btn.hidden = true;
+    return;
+  }
+  function sync(){
+    var active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+  }
+  btn.addEventListener("click", function(){
+    try{
+      var result;
+      if(document.fullscreenElement || document.webkitFullscreenElement){
+        result = exit.call(document);
+      }else{
+        result = request.call(root);
+      }
+      if(result && typeof result.catch === "function") result.catch(function(){});
+    }catch(e){}
+  });
+  document.addEventListener("fullscreenchange", sync);
+  document.addEventListener("webkitfullscreenchange", sync);
+  sync();
+})();
+</script>
+<script>
+if(location.protocol === "https:" && "serviceWorker" in navigator){
+  try{
+    var swResult = navigator.serviceWorker.register("sw.js");
+    if(swResult && typeof swResult.catch === "function") swResult.catch(function(){});
+  }catch(e){}
+}
+</script>
+</body>
+</html>
