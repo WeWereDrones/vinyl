@@ -281,25 +281,33 @@
     cursor:pointer;font-family:inherit}
   #redealBtn{background:var(--amber);border:2px solid var(--amber);color:#1a1405}
   #dealClose{background:transparent;border:2px solid var(--line);color:var(--text)}
-  #pile{margin:8px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 15px}
-  #pile h2{margin:0;font-size:1.08rem;display:inline}
-  #pile .pileempty{color:var(--muted);margin:0 0 0 10px;font-size:.96rem;display:inline}
-  #pileBody{display:inline}
+  /* Tonight's pile: fixed-height strip — one header row plus one sideways-
+     scrolling row of thumbnails, however many records are in it. */
+  #pile{margin:8px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px 12px 6px}
+  .pilehead{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;min-height:38px}
+  #pile h2{margin:0;font-size:1.08rem;white-space:nowrap}
+  #pile .pileempty{color:var(--muted);margin:0;font-size:.96rem;flex:1 1 200px;min-width:0}
   #pileTitle:focus{outline:none}
-  #clearPile{float:right;min-height:40px;padding:6px 15px;margin-left:12px;font-size:.92rem;font-weight:800;
+  #clearPile{margin-left:auto;flex:none;min-height:38px;padding:5px 14px;font-size:.92rem;font-weight:800;
     border-radius:11px;cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--text);font-family:inherit}
   #clearPile:active{background:var(--panel2)}
-  #pileItems{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;clear:both;align-items:stretch}
-  .pileitem{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);
-    border-radius:14px;padding:9px 6px 9px 9px;max-width:min(480px,100%);flex:1 1 320px}
-  .pileitem .cover{width:62px;height:62px}
-  .pileitem .ptext{flex:1;min-width:0}
-  .pileitem .partist2{display:block;font-weight:800;line-height:1.2;min-height:1.2em;
+  #pileItems{display:flex;flex-wrap:nowrap;gap:12px;margin-top:3px;padding:0 2px 2px;
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;
+    scrollbar-color:var(--line) transparent}
+  #pileItems::-webkit-scrollbar{height:6px}
+  #pileItems::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+  #pileItems::-webkit-scrollbar-track{background:transparent}
+  #pileItems[hidden]{display:none}
+  .pileitem{position:relative;flex:0 0 auto;width:74px}
+  .pileopen{display:block;width:74px;padding:0;background:transparent;border:0;color:var(--text);
+    font:inherit;cursor:pointer;text-align:left;border-radius:10px}
+  .pileopen .cover{width:74px;height:74px;border-radius:10px}
+  .pileitem .partist2{display:block;margin-top:3px;font-size:.84rem;font-weight:750;line-height:1.15;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pileitem .palbum2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;
-    color:var(--muted);font-size:.92rem;line-height:1.25;height:2.5em;overflow-wrap:break-word}
-  .pileitem .remove{flex:none;min-width:50px;min-height:50px;font-size:1.15rem;border-radius:12px;cursor:pointer;
-    border:2px solid var(--line);background:transparent;color:var(--text);font-family:inherit}
+  .pileitem .remove{position:absolute;top:3px;right:3px;z-index:2;width:38px;height:38px;min-width:38px;min-height:38px;
+    padding:0;font-size:1rem;line-height:1;border-radius:50%;cursor:pointer;
+    border:2px solid rgba(247,242,233,.55);background:rgba(18,17,16,.88);color:var(--text);font-family:inherit}
+  .pileitem .remove:active{background:var(--panel2)}
   #gShowing{color:var(--muted);font-size:.95rem;margin:8px 0 8px}
   #gGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(176px,100%),1fr));gap:16px;align-items:stretch}
   .gcard{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;
@@ -325,8 +333,6 @@
   .gtag.era{border-color:var(--bluegrey);color:var(--era-ink);background:var(--bluegrey)}
   .gtag.modern{border-color:var(--teal);color:var(--teal);background:#12302c}
   .gtag.unclassified{border-color:#6f675c;border-style:dashed;color:var(--grey)}
-  .pileitem .gtags{margin-top:7px;min-height:61px;align-content:flex-start}
-  .pileitem .gtag{font-size:.72rem;padding:3px 8px}
   .gempty{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 20px;
     font-size:1.12rem;grid-column:1/-1;text-align:center}
   .gempty button{min-height:56px;padding:10px 26px;font-size:1.05rem;font-weight:850;border-radius:12px;cursor:pointer;
@@ -376,7 +382,7 @@
     .dealbtns{gap:9px;margin-top:9px}
     .dealbtns button{min-height:50px;font-size:1.12rem;padding:7px 8px}
     .dealbtns button small{display:none}
-    #pile{padding:8px 13px;margin-top:8px}
+    #pile{padding:5px 11px 6px;margin-top:8px}
     #gShowing{margin:7px 0 7px}
     #gGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
     .gcard{padding:9px}
@@ -480,9 +486,12 @@
   </section>
 
   <section id="pile" aria-live="polite">
-    <h2 id="pileTitle" tabindex="-1">Tonight&rsquo;s pile</h2>
-    <button id="clearPile" type="button" hidden>Clear pile</button>
-    <div id="pileBody"></div>
+    <div class="pilehead">
+      <h2 id="pileTitle" tabindex="-1">Tonight&rsquo;s pile</h2>
+      <p class="pileempty" id="pileEmpty">Nothing yet — tap a cover and choose &ldquo;Play this&rdquo;.</p>
+      <button id="clearPile" type="button" hidden>Clear pile</button>
+    </div>
+    <div id="pileItems" hidden></div>
   </section>
 
   <p id="gShowing" aria-live="polite"></p>
@@ -1287,30 +1296,42 @@ function renderChips(){
   chipRow("gSpecialChips", [["","All"],["first","First pressings"],["grails","★ Grails"],
     ["washed","Washed & ready"]], "special");
 }
+var renderedPileCount = 0;
 function renderPile(){
   document.getElementById("pileTitle").textContent =
     "Tonight’s pile" + (pile.length ? " · " + pile.length : "");
   document.getElementById("clearPile").hidden = !pile.length;
-  var body = document.getElementById("pileBody");
-  if(!pile.length){
-    body.innerHTML = '<p class="pileempty">Nothing yet — tap a cover and choose “Play this”.</p>';
-    return;
-  }
-  body.innerHTML = '<div id="pileItems">' + pile.map(function(ref){
+  document.getElementById("pileEmpty").hidden = !!pile.length;
+  var strip = document.getElementById("pileItems");
+  var prevScroll = strip.scrollLeft;
+  var grew = pile.length > renderedPileCount;
+  renderedPileCount = pile.length;
+  strip.hidden = !pile.length;
+  if(!pile.length){ strip.innerHTML = ""; return; }
+  strip.innerHTML = pile.map(function(ref){
     var r = byRef[ref];
-    return '<span class="pileitem">' + coverHtml(r, "", "initials")
-      + '<span class="ptext" title="'+esc(r.ARTIST+" — "+r.ALBUM)+'"><span class="partist2">'+esc(r.ARTIST)+'</span>'
-      + '<span class="palbum2">'+esc(r.ALBUM)+'</span>'+gTags(r)+'</span>'
+    return '<span class="pileitem">'
+      + '<button type="button" class="pileopen" data-ref="'+ref+'" title="'+esc(r.ARTIST+" — "+r.ALBUM)
+      + '" aria-label="'+esc(r.ARTIST+" — "+r.ALBUM)+', in tonight’s pile — tap for details">'
+      + coverHtml(r, "", "initials")
+      + '<span class="partist2">'+esc(r.ARTIST)+'</span></button>'
       + '<button type="button" class="remove" data-ref="'+ref+'" aria-label="Remove '
       + esc(r.ARTIST+" — "+r.ALBUM) + ' from tonight’s pile">✕</button></span>';
-  }).join("") + '</div>';
-  var btns = body.querySelectorAll(".remove");
-  for(var i=0;i<btns.length;i++){
-    btns[i].addEventListener("click", function(){
+  }).join("");
+  var opens = strip.querySelectorAll(".pileopen");
+  for(var i=0;i<opens.length;i++){
+    opens[i].addEventListener("click", function(){ openGuestDetail(this.getAttribute("data-ref")); });
+  }
+  var btns = strip.querySelectorAll(".remove");
+  for(var j=0;j<btns.length;j++){
+    btns[j].addEventListener("click", function(){
       pile = pile.filter(function(x){ return x !== this.getAttribute("data-ref"); }.bind(this));
       renderPile(); renderGuestGrid();
     });
   }
+  /* New record added: slide to the end so it is visible. Otherwise keep
+     the strip where it was (e.g. after removing one mid-strip). */
+  strip.scrollLeft = grew ? strip.scrollWidth : prevScroll;
 }
 function renderGuestGrid(){
   var list = guestList();
